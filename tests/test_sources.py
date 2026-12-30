@@ -115,6 +115,12 @@ def test_a_service_address_is_never_a_contact(name, address):
     assert from_mail(mail(name, address, "Avis", "Texte")).sender is None
 
 
+def test_an_escaped_tag_in_an_html_mail_stays_text():
+    message = mail("N", "n@a.example", "Objet", "")
+    message["uniqueBody"] = {"contentType": "html", "content": "<p>Marge &lt; 5 % et &gt; 3 %</p>"}
+    assert "Marge < 5 % et > 3 %" in from_mail(message).text
+
+
 def test_a_mail_keeps_its_identity_when_it_moves():
     message = mail("N", "n@a.example", "Objet", "Texte")
     assert from_mail(message).identity == from_mail({**message, "id": "another-folder"}).identity

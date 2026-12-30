@@ -89,7 +89,7 @@ def _new_text(message: dict) -> str:
         content = (part.get("content") or "").strip()
         if content:
             if part.get("contentType", "text").lower() == "html":
-                content = re.sub(r"<[^>]+>", " ", html.unescape(content))
+                content = html.unescape(re.sub(r"<[^>]+>", " ", content))
             return re.sub(r"\n{3,}", "\n\n", content.replace("\r\n", "\n")).strip()
     return ""
 
