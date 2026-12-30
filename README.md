@@ -1,9 +1,9 @@
 # crm-intake-engine
 
-Calls, notes and mails go in; the CRM gets the facts that are certain, and a person gets questions about the rest.
+Calls, notes and mails go in. The CRM gets the facts that quote their source and name a proven company; a person gets
+questions about the rest.
 
-Relationship teams learn most of what matters in calls, mails and meeting notes, and little of it reaches the CRM.
-Here, a Claude agent reads each source and proposes; a deterministic Python engine checks every quote, resolves
+A Claude agent reads each source and proposes; a deterministic Python engine checks every quote, resolves
 names, removes duplicates and decides what may be written without asking.
 
 ```mermaid
@@ -12,7 +12,7 @@ flowchart LR
     L -- yes --> X["stop, no model call"]
     L -- no --> A["agent<br/>read-only tools"]
     A -- "extraction, with quotes" --> P["plan()<br/>deterministic"]
-    P -- "certain and reversible" --> W["written: note, facts,<br/>last contact"]
+    P -- "quoted, proven, easy to correct" --> W["written: note, facts,<br/>last contact, mail log"]
     P -- "uncertain, or moves a deal" --> Q["proposed to a person"]
     P -- "no quote, no proof" --> I["left out, with the reason"]
     Q -- approved --> C["checked again, applied"]
@@ -23,7 +23,7 @@ flowchart LR
 ```bash
 git clone https://github.com/julienlafrance/crm-intake-engine && cd crm-intake-engine
 make install    # needs uv; it fetches Python if there is none
-make demo       # offline: no account, no key; about a second
+make demo       # offline: no account, no key
 make test
 ```
 
@@ -52,9 +52,10 @@ Left out:
 | Claim | Evidence |
 |---|---|
 | The engine gives the recorded result on the three sources | `make demo` compares its whole output |
-| A source delivered eight times at once is processed once | [tests/test_intake.py](tests/test_intake.py), eight threads |
-| Removing any of 16 rules makes the tests fail | `make mutants` breaks them one at a time |
-| Memory and Salesforce clients leave the same records | [tests/test_crm.py](tests/test_crm.py), against a fake Salesforce |
+| A new source delivered eight times at once is processed once | [tests/test_intake.py](tests/test_intake.py), eight threads, CRM in memory |
+| An intake that fails at any of its writes leaves no duplicate after a retry | same file, each write failed in turn |
+| Removing any of 23 rules makes the tests fail | `make mutants` breaks them one at a time |
+| Memory and Salesforce clients leave the same records, links included | [tests/test_crm.py](tests/test_crm.py), against a fake Salesforce |
 | Quality, cost and speed of the agents | **not measured** |
 | Behaviour on a real Salesforce or Kestra | **not measured** |
 
@@ -63,28 +64,36 @@ answers. It has only been run against a stand-in for the API client; see [docs/e
 
 ## Design decisions
 
-**The agents have no tool to write with.** Whatever a mail tells the model, the most it can do is read. The list of
-tools is closed in code, not in the prompt: [agents/tools.py](src/crm_intake/agents/tools.py),
-`test_the_agent_has_no_way_to_write`.
+**The agents have no tool to write with.** Whatever a mail tells the model, its tools only read, and their list is closed
+in code, not in the prompt. Its answer still leads to writes: a mail that fools it can add a note, facts with their
+quotes, and proposals. It cannot move a deal by itself. See [agents/tools.py](src/crm_intake/agents/tools.py),
+`test_the_agent_has_no_way_to_write` and `test_an_agent_that_obeys_in_silence_still_moves_no_deal`.
 
-**Evidence is checked mechanically.** Each element quotes the source; an element whose quote is not there word for
-word is dropped. The agent's own "verified" counts only if it read the record during the run and cites something from
-it: [extraction.py](src/crm_intake/extraction.py), [agents/extract.py](src/crm_intake/agents/extract.py),
-`test_a_claim_without_evidence_is_uncertain`.
+**Evidence is checked mechanically.** Each element quotes the source; an element whose quote is not there, in whole
+words and in order, is dropped. The agent's own "verified" counts only if it read the record during the run and cites
+its sector, its description or a known fact. See [extraction.py](src/crm_intake/extraction.py),
+[agents/extract.py](src/crm_intake/agents/extract.py) and `test_a_claim_without_evidence_is_uncertain`.
 
 **A look-alike is a question, never a link.** Speech recognition turns "Oskervan" into "Oscar Vane". Only an equal
-name, an alias, a mail address or a registry number proves a record. What was said about an uncertain name waits
-inside the question and is replayed if the answer is yes: [planning/names.py](src/crm_intake/planning/names.py),
+name, an alias, a mail address or a registry number proves a record. A first name proves a person only within a proven
+company, and a full name does not if the source gives another company. What was said about an uncertain company waits
+inside the question and is replayed if the answer is yes; about an uncertain person, it is left out with the reason.
+See [planning/names.py](src/crm_intake/planning/names.py),
 [planning/questions.py](src/crm_intake/planning/questions.py),
-`test_even_a_near_identical_name_is_only_a_question`.
+`test_even_a_near_identical_name_is_only_a_question` and `test_a_first_name_or_another_company_writes_nothing`.
 
-**The CRM itself refuses duplicates.** Sources, structured facts, proposals and new records carry unique keys, so a
-race or a replay cannot duplicate them even if the code is wrong: [keys.py](src/crm_intake/keys.py),
-`test_simultaneous_deliveries_are_processed_once`.
+**The CRM itself refuses duplicates.** Sources, structured facts, proposals, and new accounts and contacts carry unique
+keys, so a race cannot duplicate them even if the code is wrong. Notes, tasks and free-text facts have none: the engine
+looks for them before writing. See [keys.py](src/crm_intake/keys.py),
+`test_simultaneous_deliveries_are_processed_once` and
+`test_a_failure_at_any_write_leaves_no_duplicate_after_a_retry`.
 
-**Reversibility decides who acts.** A note, a fact or a contact date is written; a creation, a link on an uncertain
-name or a stage change is proposed; sending anything to a contact is not possible at all:
-[planning/decide.py](src/crm_intake/planning/decide.py), `test_a_stage_is_never_written_by_the_intake`.
+**What is hard to undo is left to a person.** Notes, facts, contact dates and the log of a mail are written, because a
+person can correct them by hand; there is no undo command. A creation, a link on an uncertain name, a stage change, a
+figure that contradicts the account or a follow-up task is proposed, and an approval is refused if the stage or the
+figure has changed since. Nothing can be sent to a contact. See
+[planning/decide.py](src/crm_intake/planning/decide.py), [apply.py](src/crm_intake/apply.py),
+`test_a_stage_is_never_written_by_the_intake` and `test_a_stage_changed_meanwhile_is_not_overwritten`.
 
 ## Reading the code
 
@@ -93,7 +102,8 @@ a decision. Then [intake.py](src/crm_intake/intake.py) for the path of a source,
 [tests/test_questions.py](tests/test_questions.py) for the hardest rule.
 
 ```text
-src/crm_intake/   the engine: sources, planning, apply, agents, crm (memory and Salesforce)
+src/crm_intake/   the engine: sources, planning, apply, agents, crm (memory and Salesforce); coverage.py, a separate
+                  rule that creates reminders for contacts silent for too long
 dataset/          the invented fund: records, sources, hand-written extractions
 demo/             the offline demo, its expected output, and the live variant
 integrations/     Salesforce schema and Kestra flows, not covered by the demo
@@ -105,10 +115,14 @@ docs/             architecture, decisions, evaluation
 
 - The integrations were checked statically and against a fake; nothing was deployed from this repository. What was
   and was not checked is in [integrations/README.md](integrations/README.md).
-- Sources are in French, because due dates are computed from French expressions ("dans cinq semaines"). With the same
-  sources in English, the decisions are the same and the due dates are missing: `tests/test_language.py`.
-- A subtle misreading with a genuine quote passes the mechanical checks. The person who validates sees the quote and,
-  for a call, a link to the second it was said.
+- Sources are in French, because due dates are computed from French expressions ("dans cinq semaines"). With the
+  quotes translated into English, the decisions are the same and the due dates are missing: `tests/test_language.py`.
+- A misreading with a genuine quote passes the checks: they compare words, not meaning. A proposal is then seen by a
+  person. **A fact is not**: it is written at once, with its quote and, for a call, a link to the second it was said, and
+  stays wrong until someone looks.
+- Facts from outside are not treated apart: a mail from a stranger can record one on any company it names.
+- Legal words are removed from names, so "Escarnel Industries" and "Groupe Escarnel" are the same company to the engine.
+- A forecast is not told from an actual figure. Either one, when it contradicts the account, is proposed with its period.
 - Names, companies, phone numbers and registry entries are invented; [dataset/README.md](dataset/README.md) says how,
   and what was not verified.
 
@@ -116,7 +130,7 @@ docs/             architecture, decisions, evaluation
 
 Built as a technical exercise for an investment firm.
 
-I built the project in autumn 2026 with coding agents working under my direction, and reworked it for
-publication in December 2026 in the same way.
+I built the project in autumn 2026 with coding agents working under my direction, and reworked it for publication in
+December 2026 in the same way.
 
 Released under the [MIT licence](LICENSE).

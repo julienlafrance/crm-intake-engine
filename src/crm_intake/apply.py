@@ -1,7 +1,8 @@
-"""Apply one approved proposal. The CRM may have changed since it was written, so everything is checked again.
+"""Apply one approved proposal. The CRM may have changed since it was written, so it is read again.
 
 Idempotent: an applied proposal is not applied twice, and a change someone already made by hand is reported, not
-repeated. The outcome goes back to the proposal: "applied" with what was done, or "error" with the reason.
+repeated. A stage or a field that has moved since the proposal is left alone. The outcome goes back to the proposal:
+"applied" with what was done, or "error" with the reason.
 """
 
 from __future__ import annotations

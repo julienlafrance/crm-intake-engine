@@ -71,7 +71,7 @@ class Ignored:
 class Plan:
     """Everything one source leads to. `plan()` fills it, `execute()` writes it."""
 
-    # Written without asking: internal and reversible.
+    # Written without asking: internal, and easy to correct by hand.
     link_accounts: dict[str, str] = field(default_factory=dict)  # name -> id
     link_contacts: dict[str, str] = field(default_factory=dict)
     last_contact: list[dict] = field(default_factory=list)  # {"id", "name", "old", "new"}

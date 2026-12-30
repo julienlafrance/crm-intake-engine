@@ -3,7 +3,7 @@
 ## What is measured
 
 The deterministic half: the engine's decisions, given an extraction. The demo compares its output with a recorded
-one, and the tests check values, failures and simultaneous duplicates. `make mutants` removes 16 rules one at a time
+one, and the tests check values, failures and simultaneous duplicates. `make mutants` removes 23 rules one at a time
 and requires the tests to fail each time.
 
 These checks show that the engine does what was decided. They do not show that the decisions suit a real team.

@@ -1,4 +1,4 @@
-"""Who is this name? The only place where a name becomes a certain record.
+"""Who is this name? What a name proves is decided here, and only here.
 
 Two proofs are needed: the name equals the record's name or alias (`resolution`), and the source actually says
 it. An agent that misheard "Oskerban" may still write "Oskervan" in its answer: a record name that was never said

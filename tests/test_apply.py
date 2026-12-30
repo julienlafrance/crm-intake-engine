@@ -1,4 +1,4 @@
-"""Applying a proposal: only if approved, only once, and never against what the CRM says now."""
+"""Applying a proposal: only if approved, only once, and not over a later change."""
 
 import pytest
 

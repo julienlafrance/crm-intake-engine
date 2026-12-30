@@ -16,8 +16,8 @@ The transcript was typed, not recorded, and its mistakes were chosen: "Oscar Van
 engine to find alone, and "Pellovar" is part of a name that belongs to another company. The extraction of the call
 holds one deliberate error, a figure with a quote that nobody said, to show that it is rejected.
 
-Checked by `tests/test_dataset.py`: phone numbers start with one of the six roots that the French national numbering plan (Arcep)
-reserves for works of fiction: 01 99 00, 02 61 91, 03 53 01, 04 65 71, 05 36 49 and 06 39 98;
-domains end in `.example`, and the registry number fails the checksum that real ones pass.
+Checked by `tests/test_dataset.py`: phone numbers start with one of the six roots that the French national numbering
+plan (Arcep) reserves for works of fiction: 01 99 00, 02 61 91, 03 53 01, 04 65 71, 05 36 49 and 06 39 98. Domains end
+in `.example`, and the registry number fails the checksum that real ones pass.
 
 Not checked: whether a real company or person bears one of these names, which were chosen to be unlikely.

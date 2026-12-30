@@ -1,8 +1,8 @@
 """`plan()`: from an extraction to a decision. Pure: it reads a snapshot and writes nothing.
 
-The rule is reversibility. What is certain, internal and easy to undo is written: the note and its links, facts,
-the date of the last contact. What is uncertain, or changes a deal, is proposed to a person. The steps run in
-this order because each relies on the one before: names, then what is said about them.
+The rule is what a mistake would cost. What is quoted, on a proven name, and easy to correct by hand is written: the
+note and its links, facts, the date of the last contact. What is uncertain, or changes a deal, is proposed to a
+person. The steps run in this order because each relies on the one before: names, then what is said about them.
 """
 
 from __future__ import annotations

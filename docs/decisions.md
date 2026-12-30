@@ -27,8 +27,9 @@ visible in tests.
 person hesitates. The intake now ends once the proposals are written, and applying them is another flow.
 
 **One function to decide.** The decision was a single function of 644 lines. It is now a package whose longest function
-is 36 lines. The two were compared on 20,000 random cases and on every call the tests make, with no difference in the
-decisions. The original is private, so this comparison cannot be replayed here.
+is 36 lines. Before any
+of the changes below, the two were compared on 20,000 random cases and on every call the tests made then, with no
+difference in the decisions. The original is private, so this comparison cannot be replayed here.
 
 ## Changes of behaviour made for publication
 
@@ -39,3 +40,10 @@ decisions. The original is private, so this comparison cannot be replayed here.
 - The day a deal is lost is recorded with its stage. It was not.
 - One internal mail domain, whose mails are sources. There were two, and the mails of one were ignored.
 - An HTML mail is stripped of its tags before its entities are decoded, so that an escaped "&lt;b&gt;" stays text.
+- A first name alone, or a full name placed in another company, is a question. The only contact who matched was linked,
+  and facts were written on their company.
+- An approval is refused when the stage or the figure has changed since the proposal. The correction was overwritten.
+- A retry finds the note already written. It wrote a second one.
+- A fact keeps its quote, the link to it, and the period of a figure. It kept none of them.
+- A quote is matched on whole words, two at least behind a statement. Any three characters were enough.
+- A match is "verified" on something particular to the record. A word found on every card was enough.

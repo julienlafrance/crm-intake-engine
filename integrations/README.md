@@ -18,10 +18,11 @@ mapping. Not checked: a deployment to a real org, page layouts, permissions beyo
 
 ## Kestra
 
-Three flows in `kestra/flows/`: process a source posted to a webhook, apply the approved proposals one run at a
-time, and run the coverage rule every Monday. A flow triggers a `crm-intake` command and nothing else: the tests
-refuse an inline script. `kestra/compose.yaml` starts Kestra and its database; `kestra/Dockerfile` builds the
-image the tasks run in (`docker build -t crm-intake:local -f integrations/kestra/Dockerfile .`).
+Three flows in `kestra/flows/`: process a recorded call posted to a webhook, apply the approved proposals one run at a
+time, and run the coverage rule every Monday. Nothing here brings notes or mails to the engine: `crm-intake process`
+reads them from a file or a variable. A flow triggers a `crm-intake` command and nothing else: the tests refuse an
+inline script. `kestra/compose.yaml` starts Kestra and its database; `kestra/Dockerfile` builds the image the tasks run
+in (`docker build -t crm-intake:local -f integrations/kestra/Dockerfile .`).
 
 Checked by the tests: the files parse, and every command exists in the command line. Not checked: a run in Kestra,
 the image build.
