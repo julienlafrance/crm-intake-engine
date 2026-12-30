@@ -44,6 +44,7 @@ class Read:
     why: str
     text: str
     record: str | None = None
+    evidence: str = ""  # what the record says that is its own: sector, description, facts
     failed: bool = False
 
 
@@ -53,61 +54,63 @@ class ReadTools:
     def __init__(self, crm: Snapshot):
         self.crm = crm
         self.reads: list[Read] = []
-        self._memory: dict[tuple[str, str], tuple[str, str | None, bool]] = {}
+        self._memory: dict[tuple[str, str], tuple[str, str | None, str, bool]] = {}
 
     def call(self, tool: str, name: str, why: str = "") -> Read:
         """Never raises: a failed read is told to the agent, and recorded."""
         key = (tool, plain(name))
         if key not in self._memory:
             if tool not in TOOL_NAMES:
-                self._memory[key] = (f"unknown tool: {tool}", None, True)
+                self._memory[key] = (f"unknown tool: {tool}", None, "", True)
             else:
-                text, record = getattr(self, f"_{tool}")(name)
-                self._memory[key] = (text, record, False)
-        text, record, failed = self._memory[key]
-        self.reads.append(Read(tool, name, why, text, record, failed))
+                self._memory[key] = (*getattr(self, f"_{tool}")(name), False)
+        self.reads.append(Read(tool, name, why, *self._memory[key]))
         return self.reads[-1]
 
-    # Each tool returns (text for the model, name of the record when there is exactly one).
+    # Each tool returns (text for the model, name of the record when there is exactly one, its evidence).
 
-    def _search_companies(self, name: str) -> tuple[str, None]:
+    def _search_companies(self, name: str) -> tuple[str, None, str]:
         found = [m.known.record for m in match(name, self.crm.companies).matches]
         found += [a for a in _closest(name, self.crm.accounts, _company_likeness) if a not in found]
         lines = [self._account_line(a) for a in found[:MAX_RESULTS]]
-        return "\n".join(lines) or f'No company of the CRM looks like "{name}".', None
+        return "\n".join(lines) or f'No company of the CRM looks like "{name}".', None, ""
 
-    def _search_people(self, name: str) -> tuple[str, None]:
+    def _search_people(self, name: str) -> tuple[str, None, str]:
         found = [c for c in self.crm.contacts if plain(name) in _person_names(c)]
         found += [c for c in _closest(name, self.crm.contacts, _person_likeness) if c not in found]
         lines = [self._contact_line(c) for c in found[:MAX_RESULTS]]
-        return "\n".join(lines) or f'No one in the CRM looks like "{name}".', None
+        return "\n".join(lines) or f'No one in the CRM looks like "{name}".', None, ""
 
-    def _list_people(self, name: str) -> tuple[str, None]:
+    def _list_people(self, name: str) -> tuple[str, None, str]:
         found = match(name, self.crm.companies)
         if len(found.records) != 1:
-            return f'"{name}" is not one company of the CRM.', None
+            return f'"{name}" is not one company of the CRM.', None, ""
         people = [c for c in self.crm.contacts if c["account_id"] == found.records[0]["id"]]
         lines = [self._contact_line(c) + (f" ({c['email']})" if c.get("email") else "") for c in people]
-        return "\n".join(lines) or f"No one is attached to {found.names[0]}.", None
+        return "\n".join(lines) or f"No one is attached to {found.names[0]}.", None, ""
 
-    def _read_record(self, name: str) -> tuple[str, str | None]:
+    def _read_record(self, name: str) -> tuple[str, str | None, str]:
         companies = match(name, self.crm.companies)
         people = [c for c in self.crm.contacts if plain(name) in _person_names(c)]
         if companies.status != CERTAIN and people:  # a proven company wins over a person's last name
             if len(people) > 1:
                 return self._several(name, [self._contact_line(c) for c in people])
-            return self._person_card(people[0]), people[0]["name"]
+            return self._person_card(people[0]), people[0]["name"], self._evidence(people[0], "contact_id")
         if not companies.records:
-            return f'No record under "{name}".', None
+            return f'No record under "{name}".', None, ""
         if len(companies.records) > 1:
             return self._several(name, [self._account_line(a) for a in companies.records])
         account = companies.records[0]
         warning = "" if companies.status == CERTAIN else f'To confirm: "{name}" is not the name of this record. '
-        return warning + self._account_card(account), account["name"]
+        return warning + self._account_card(account), account["name"], self._evidence(account, "account_id")
 
     @staticmethod
-    def _several(name: str, lines: list[str]) -> tuple[str, None]:
-        return f'Several records match "{name}"; give the full name:\n' + "\n".join(lines), None
+    def _several(name: str, lines: list[str]) -> tuple[str, None, str]:
+        return f'Several records match "{name}"; give the full name:\n' + "\n".join(lines), None, ""
+
+    def _evidence(self, record: dict, link: str) -> str:
+        facts = [f["text"] for f in self.crm.facts if f[link] == record["id"]]
+        return " ".join(filter(None, [record.get("sector"), record.get("description"), record.get("title"), *facts]))
 
     def _account_line(self, account: dict) -> str:
         aliases = f"; aliases: {', '.join(account['aliases'])}" if account.get("aliases") else ""

@@ -58,7 +58,7 @@ def verified_level(entity: dict, reads: list[Read], proven: bool) -> tuple[str, 
     """The level shown to a person, and the checks that failed.
 
     "verified" is earned: the agent read the record during this run, and its justification cites something that
-    was in it beyond the name.
+    is its own: its sector, its description or a known fact.
     """
     record = entity.get("crm_record")
     if not record:
@@ -69,7 +69,7 @@ def verified_level(entity: dict, reads: list[Read], proven: bool) -> tuple[str, 
     on_record = [r for r in reads if r.record == record]
     if not on_record:
         failed.append("record not read during this run")
-    read_words = set().union(*(_words(r.text) for r in on_record))
+    read_words = set().union(*(_words(r.evidence) for r in on_record))
     cited = _words(entity.get("justification")) - _words(record) - _words(entity["name"])
     if not cited & read_words:
         failed.append("the justification cites nothing that was read")

@@ -58,13 +58,15 @@ def test_a_last_name_alone_returns_everyone():
 def test_a_record_is_read_with_its_facts():
     read = ReadTools(snapshot()).call("read_record", "Tirovane")
     assert read.record == "Tirovane" and "Quenby Harcourt has the mandate" in read.text
+    assert "hubs and brakes" in read.evidence and "prospect" not in read.evidence
     close = ReadTools(snapshot()).call("read_record", "Tirolane")
     assert close.record == "Tirovane" and close.text.startswith("To confirm")
 
 
 # --- The level of a match ---------------------------------------------------------------------------------
 
-CARD = Read("read_record", "Oskervan", "", "Oskervan; Washes linen for hotels and clinics", "Oskervan")
+LINEN = "Commercial laundry Washes linen for hotels and clinics"
+CARD = Read("read_record", "Oskervan", "", f"Oskervan (prospect, stage qualified); {LINEN}", "Oskervan", LINEN)
 
 
 def claim(justification="The record speaks of linen for hotels.", level="verified"):
@@ -79,8 +81,9 @@ def test_verified_is_earned_by_a_read_that_is_cited():
     "entity_, reads, failed",
     [
         (claim(), [], "record not read"),
-        (claim(), [Read("read_record", "Tirovane", "", "linen hotels", "Tirovane")], "record not read"),
+        (claim(), [Read("read_record", "Tirovane", "", LINEN, "Tirovane", LINEN)], "record not read"),
         (claim("The names look the same."), [CARD], "cites nothing"),
+        (claim("It is the same prospect, already qualified."), [CARD], "cites nothing"),  # true of many records
         (claim("Oskervan is Oscar Vane."), [CARD], "cites nothing"),  # the name itself is no evidence
         (claim(level="uncertain"), [CARD], "judged uncertain"),
     ],
