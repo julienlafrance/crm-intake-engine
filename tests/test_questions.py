@@ -4,6 +4,7 @@ from datetime import date
 
 from crm_intake.apply import apply
 from crm_intake.intake import Extraction, process_source
+from crm_intake.sources import from_mail
 
 from .helpers import (
     DAY,
@@ -15,6 +16,7 @@ from .helpers import (
     fact,
     kinds,
     loaded_crm,
+    mail,
     note,
     proposal,
     stage,
@@ -159,3 +161,11 @@ def test_a_figure_that_contradicts_the_account_is_proposed_after_the_answer():
     (update,) = crm.find("proposal", kind="update_field")
     assert "field update proposed separately" in message and update["quote"] == text
     assert account(crm, "Oskervan")["revenue"] == 46_000_000
+
+
+def test_a_stage_held_from_a_colleague_s_mail_survives_the_answer():
+    message = mail("Elvire Quillerac", "elvire.quillerac@alderquay.example", "Oskerban", "on le met en sommeil")
+    crm, _ = answered(
+        extraction([HEARD | {"quote": "Oskerban"}], stages=[dormant("Oskerban")]), source=from_mail(message)
+    )
+    assert len(crm.find("proposal", kind="change_stage")) == 1

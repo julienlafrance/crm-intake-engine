@@ -92,4 +92,5 @@ def _confirmed_source(waiting: dict, extraction: dict, confirmed: list[str], ide
         author="",
         text="\n".join([waiting["mention"], *confirmed, *quotes]),
         content_hash="",
+        from_staff=True,  # a stage is only ever held when its source was allowed to suggest it
     )
