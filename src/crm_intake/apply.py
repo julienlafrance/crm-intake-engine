@@ -56,6 +56,9 @@ def _change_stage(crm: Crm, values: dict, proposal: dict) -> list[str]:
     account = crm.get("account", values["account_id"])
     if account["stage"] == values["to"]:
         return [f"{account['name']} is already {stage_label(values['to'])}"]
+    if account["stage"] != values["from"]:
+        now, then = stage_label(account["stage"]), stage_label(values["from"])
+        raise CrmError(f"{account['name']} is now {now}, not {then} as when this was proposed: decide by hand")
     fields = {"stage": values["to"]}
     date_field = STAGE_DATES.get(values["to"])
     if date_field and not account[date_field]:
@@ -68,6 +71,11 @@ def _update_field(crm: Crm, values: dict, proposal: dict) -> list[str]:
     account, field = crm.get("account", values["account_id"]), values["field"]
     if account[field] == values["new"]:
         return [f"{account['name']}: {field} is already {values['new']}"]
+    if account[field] != values["old"]:
+        raise CrmError(
+            f"{account['name']}: {field} is now {account[field]}, not {values['old']} as when this was proposed: "
+            "decide by hand"
+        )
     crm.update("account", account["id"], {field: values["new"]})
     return [f"{account['name']}: {field} {account[field]} to {values['new']}"]
 

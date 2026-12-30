@@ -51,6 +51,23 @@ def test_a_lost_deal_keeps_the_day_it_was_lost():
     assert account(crm, "Tirovane")["lost_date"] == "2026-11-18"
 
 
+def test_a_stage_changed_meanwhile_is_not_overwritten():
+    crm, proposal = proposed("change_stage", TIROVANE, stages=[stage("Tirovane", "qualified", "Tirovane")])
+    crm.update("account", account(crm, "Tirovane")["id"], {"stage": "lost"})
+    outcome = apply(crm, proposal)
+    assert outcome.outcome == "error" and "is now lost, not lead" in outcome.message
+    assert account(crm, "Tirovane")["stage"] == "lost"
+
+
+def test_a_field_corrected_meanwhile_is_not_overwritten():
+    said = fact("Tirovane", "EBITDA.", "Tirovane", type="figure", indicator="ebitda", value=15e6)
+    crm, proposal = proposed("update_field", TIROVANE, facts=[said])
+    crm.update("account", account(crm, "Tirovane")["id"], {"ebitda": 13e6})
+    outcome = apply(crm, proposal)
+    assert outcome.outcome == "error" and "ebitda is now 13000000" in outcome.message
+    assert account(crm, "Tirovane")["ebitda"] == 13e6
+
+
 def test_a_change_already_made_by_hand_is_reported_not_repeated():
     crm, proposal = proposed("change_stage", TIROVANE, stages=[stage("Tirovane", "qualified", "Tirovane")])
     crm.update("account", account(crm, "Tirovane")["id"], {"stage": "qualified"})
