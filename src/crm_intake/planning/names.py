@@ -37,15 +37,25 @@ class Names:
         return Found(status, resolution.records, resolution.matches)
 
     def person(self, name: str, company: str | None) -> Found:
+        """A full name proves a contact, unless the source places the person in another company.
+
+        A first name proves one only within a company that is itself proven.
+        """
         found = self.namesakes(name)
-        if not found and len(name.split()) == 1:  # a first name alone, decided within a certain company
+        full_name = bool(found)
+        if not found and len(name.split()) == 1:
             found = [c for c in self.crm.contacts if plain(c.get("first_name")) == plain(name)]
-            if company and len(found) > 1:
-                employer = self.company(company)
-                if employer.status == CERTAIN:
-                    found = [c for c in found if c.get("account_id") == employer.record["id"]]
-        status = self._proven(name, CERTAIN if len(found) == 1 else CANDIDATE if found else NEW)
-        return Found(status, found)
+        employer = self.company(company) if company else Found(NEW)
+        if employer.status == CERTAIN:
+            colleagues = [c for c in found if c.get("account_id") == employer.record["id"]]
+            if len(colleagues) == 1:
+                return Found(self._proven(name, CERTAIN), colleagues)
+            if colleagues or not full_name:
+                return Found(CANDIDATE if colleagues else NEW, colleagues)
+            return Found(CANDIDATE, found, reason=f"the source places this person at {employer.record['name']}")
+        if len(found) == 1 and not full_name:
+            return Found(CANDIDATE, found, reason="a first name alone")
+        return Found(self._proven(name, CERTAIN if len(found) == 1 else CANDIDATE if found else NEW), found)
 
     def subject(self, mention: str) -> tuple[dict | None, dict | None]:
         """The certain (account, contact) a statement is about, else (None, None)."""

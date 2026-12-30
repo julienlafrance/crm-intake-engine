@@ -66,6 +66,29 @@ def test_a_first_name_is_decided_only_within_a_certain_company():
     assert list(at_the_bank.link_contacts) == ["Colombe Vaudrelin"] and at_the_bank.proposals == []
 
 
+@pytest.mark.parametrize(
+    "name, company, asked",
+    [
+        ("Prosper", None, ["Prosper Kelbrun"]),  # the only Prosper of the CRM: still not a proof
+        ("Prosper", "Zorvane Papier", ["Prosper Kelbrun"]),
+        ("Prosper", "Tirovane", []),  # another company: someone else
+        ("Prosper Kelbrun", "Tirovane", ["Prosper Kelbrun"]),
+    ],
+)
+def test_a_first_name_or_another_company_writes_nothing(name, company, asked):
+    content = extraction([person(name, company=company)], [fact(name, "The plant is full.", "usine pleine")])
+    decided = decide(f"{name}, {company} : usine pleine", content)
+    assert decided.link_contacts == {} and decided.facts_create == []
+    assert [p.target for p in decided.proposals] == asked
+
+
+@pytest.mark.parametrize("name", ["Prosper", "Prosper Kelbrun"])
+def test_a_name_in_its_own_company_is_proven(name):
+    content = extraction([person(name, company="Kelbrun Marine")], [fact(name, "The plant is full.", "usine pleine")])
+    decided = decide(f"{name}, Kelbrun Marine : usine pleine", content)
+    assert list(decided.link_contacts) == ["Prosper Kelbrun"] and len(decided.facts_create) == 1
+
+
 def test_the_team_is_never_an_entity():
     content = extraction([person("Basile Hautrivel"), entity("Alder Quay Partners")])
     decided = decide("Basile Hautrivel, Alder Quay Partners", content)

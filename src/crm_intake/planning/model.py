@@ -114,6 +114,7 @@ class Found:
     status: str
     records: list[dict] = field(default_factory=list)
     matches: tuple[Any, ...] = ()
+    reason: str = ""  # why a single record is not proven
 
     @property
     def record(self) -> dict:

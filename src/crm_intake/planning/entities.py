@@ -164,7 +164,8 @@ def _plan_person(ctx: Context, entity: dict) -> None:
 
 def _ask_same_person(ctx: Context, entity: dict, found: Found) -> None:
     unsaid = plain(entity["name"]) in ctx.names.unsaid
-    reason = "a record's name, not said in the source" if unsaid else f"{len(found.records)} records have this name"
+    several = f"{len(found.records)} records have this name"
+    reason = "a record's name, not said in the source" if unsaid else found.reason or several
     for contact in found.records[:MAX_QUESTIONS]:
         text = (
             f"{ctx.source.label}: link the note to {contact['name']} ({_employer_name(ctx, contact)})? "
@@ -183,7 +184,12 @@ def _propose_person(ctx: Context, entity: dict) -> None:
         if account and full_name:
             _propose_contact(ctx, entity, _contact_values(entity), account)
         else:
-            ctx.plan.ignore("person", name, "unknown, without a company recognised with certainty", entity["quote"])
+            ctx.plan.ignore(
+                "person",
+                name,
+                "unknown; a contact is proposed only with a full name and a company recognised with certainty",
+                entity["quote"],
+            )
     ctx.wait_for_creation(name)
 
 
