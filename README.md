@@ -1,5 +1,7 @@
 # crm-intake-engine
 
+[![CI](https://github.com/julienlafrance/crm-intake-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/julienlafrance/crm-intake-engine/actions/workflows/ci.yml)
+
 Calls, notes and mails go in. The CRM gets the facts that quote their source and name a proven company; a person gets
 questions about the rest.
 
