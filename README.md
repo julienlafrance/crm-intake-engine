@@ -58,8 +58,8 @@ Left out:
 | An intake that fails at any of its writes leaves no duplicate after a retry | same file, each write failed in turn |
 | Removing any of 23 rules makes the tests fail | `make mutants` breaks them one at a time |
 | Memory and Salesforce clients leave the same records, links included | [tests/test_crm.py](tests/test_crm.py), against a fake Salesforce |
-| Quality, cost and speed of the agents | **not measured** |
-| Behaviour on a real Salesforce or Kestra | **not measured** |
+| Quality, cost and speed of the agents on this dataset | **not measured** (see [Origin](#origin)) |
+| Behaviour of this rewrite on a real Salesforce or Kestra | **not measured** (see [Origin](#origin)) |
 
 `make demo-live` runs the real agents on the same sources (Anthropic API key needed, billed) and records their raw
 answers. It has only been run against a stand-in for the API client; see [docs/evaluation.md](docs/evaluation.md).
@@ -130,9 +130,21 @@ docs/             architecture, decisions, evaluation
 
 ## Origin
 
-Built as a technical exercise for an investment firm.
+Built as a technical exercise for an investment firm, in autumn 2026.
 
-I built the project in autumn 2026 with coding agents working under my direction, and reworked it for publication in
-December 2026 in the same way.
+The original system ran end to end, on a Kestra server, the Claude API and a Salesforce organisation. Its Kestra
+history holds 21,265 executions over thirteen weeks, 99.2% of them successful. In the first week, 235 executions
+ran the processing flow on a call recording or a mail (216 succeeded) and 69 prepared a meeting brief (66
+succeeded); proposals were approved and rejected in Salesforce. The scheduled flows then kept running: mail
+polling, application of approved proposals, weekly rules. That history and its data belonged to the exercise and
+are not published; these counts are the only figures quoted from it, and no quality measurement is.
+
+This repository is a rewrite of that system on an invented dataset. The engine is the same design, renamed in
+English, cut into smaller functions and covered by the tests above. What has not been done again on the new data is
+said where it applies: the agents have not been run on it (`make demo-live`), and the integrations have not been
+deployed from it.
+
+I built the project with coding agents working under my direction, and reworked it for publication in December 2026
+in the same way.
 
 Released under the [MIT licence](LICENSE).
