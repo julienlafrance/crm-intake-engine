@@ -71,9 +71,10 @@ def link_note(crm: Crm, note_id: str, record_id: str) -> bool:
 
 def write_facts(crm: Crm, plan: Plan, day: str, note_id: str | None) -> None:
     for fact in plan.facts_confirm:
-        crm.update("fact", fact["id"], {"last_confirmed": day, "note_id": note_id})
+        evidence = {k: fact[k] for k in ("quote", "source_url", "spoken_at")}  # the latest one, with its note
+        crm.update("fact", fact["id"], {"last_confirmed": day, "note_id": note_id, **evidence})
     for fact in plan.facts_create:
-        fields = {k: v for k, v in fact.items() if k not in ("key", "quote")} | {"note_id": note_id}
+        fields = {k: v for k, v in fact.items() if k != "key"} | {"note_id": note_id}
         if fact.get("key"):
             crm.upsert("fact", "key", fact["key"], fields)
         else:

@@ -82,7 +82,9 @@ MAPPING: dict[str, tuple[str, dict[str, Field]]] = {
     "fact": (
         "Fact__c",
         _standard(account_id="Account__c", contact_id="Contact__c", key="Fact_key__c")
-        | _custom("type", "text", "classification", "date", "last_confirmed", "note_id"),
+        | {"quote": Field("Quote__c", **RICH_TEXT)}
+        | _custom("type", "text", "classification", "date", "last_confirmed", "note_id")
+        | _custom("period", "unit", "source_url", "spoken_at"),
     ),
     "task": (
         "Task",

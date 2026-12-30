@@ -7,11 +7,13 @@ writes nothing; a different one becomes a proposal to update the field.
 from __future__ import annotations
 
 import re
+from dataclasses import asdict
 
 from rapidfuzz import fuzz
 
 from ..keys import KEYED_FACT_TYPES, fact_key, round_significant
 from ..resolution import account_key
+from ..sources import source_link
 from ..text import plain
 from .context import Context
 from .model import Proposal
@@ -71,7 +73,16 @@ def _record(ctx: Context, fact: dict, account_id: str | None, contact_id: str | 
         "classification": fact.get("classification") or "internal",
         "date": day,
         "last_confirmed": day,
+        "period": fact.get("period"),
+        "unit": fact.get("unit"),
+        **_evidence(ctx, fact),
     }
+
+
+def _evidence(ctx: Context, fact: dict) -> dict:
+    """What a person needs to check a fact that nobody validates. A replayed fact brings its own link."""
+    link = fact.get("link") or asdict(source_link(ctx.source, fact["quote"]))
+    return {"quote": fact["quote"], "source_url": link["url"], "spoken_at": link["spoken_at"]}
 
 
 # --- Facts whose company is not certain yet ----------------------------------------------------------------
@@ -172,7 +183,7 @@ def _plan_keyed(ctx: Context, fact: dict, account: dict, record: dict) -> None:
     if known:
         _confirm(ctx, known, fact, account, key)
     else:
-        ctx.plan.facts_create.append({**record, "key": key, "quote": fact["quote"]})
+        ctx.plan.facts_create.append({**record, "key": key})
 
 
 def _uncertain_link(ctx: Context, fact: dict, account: dict, how: str, name: str | None) -> None:
@@ -209,12 +220,12 @@ def _plan_free_text(ctx: Context, fact: dict, account: dict, record: dict) -> No
     if known:
         _confirm(ctx, known, fact, account, None)
     elif not any(map(same, ctx.plan.facts_create)):
-        ctx.plan.facts_create.append({**record, "quote": fact["quote"]})
+        ctx.plan.facts_create.append(record)
 
 
 def _confirm(ctx: Context, known: dict, fact: dict, account: dict, key: str | None) -> None:
     label = f"{account['name']}: {fact['text']}"
-    ctx.plan.facts_confirm.append({"id": known["id"], "label": label, "key": key, "quote": fact["quote"]})
+    ctx.plan.facts_confirm.append({"id": known["id"], "label": label, "key": key, **_evidence(ctx, fact)})
 
 
 def same_text(a: str, b: str) -> bool:

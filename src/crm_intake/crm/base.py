@@ -57,6 +57,7 @@ TABLES: dict[str, Table] = {
     "fact": Table(
         (
             *("account_id", "contact_id", "type", "text", "classification", "date", "last_confirmed"),
+            *("period", "unit", "quote", "source_url", "spoken_at"),
             *("key", "note_id"),
         ),
         unique=("key",),

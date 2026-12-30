@@ -18,7 +18,7 @@ from .text import plural
 
 # What an approval still leaves to a person; the question itself is answered.
 SEPARATE = {"change_stage": "stage change", "create_task": "task", "update_field": "field update"}
-HELD_ONLY = ("linked_record", "linked_to_confirm", "subject_record", "link")
+HELD_ONLY = ("linked_record", "linked_to_confirm", "subject_record")
 
 
 def replay_waiting(crm: Crm, values: dict, stored_plan: dict) -> list[str]:

@@ -76,7 +76,7 @@ class Plan:
     link_contacts: dict[str, str] = field(default_factory=dict)
     last_contact: list[dict] = field(default_factory=list)  # {"id", "name", "old", "new"}
     facts_create: list[dict] = field(default_factory=list)
-    facts_confirm: list[dict] = field(default_factory=list)  # {"id", "label", "key", "quote"}
+    facts_confirm: list[dict] = field(default_factory=list)  # {"id", "label", "key"} and the evidence
     facts_known: list[dict] = field(default_factory=list)  # {"label", "quote"}: already a field of the account
     mail_tasks: list[dict] = field(default_factory=list)
     # Left to a person.

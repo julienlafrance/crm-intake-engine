@@ -43,7 +43,7 @@ CHOICES = {
 LOOKUPS = {"account_id": "Account", "contact_id": "Contact", "owner_id": "Team_member__c"}
 DATES = {"date", "last_confirmed", "last_contact", "coverage_date", "anchor"}
 LONG_TEXTS = {"plan": 131_072, "extraction": 131_072, "checks": 4_000, "result": 4_000}
-RICH_TEXTS = {"text", "quote"}
+RICH_TEXTS = {("proposal", "text"), ("proposal", "quote"), ("fact", "quote")}
 
 
 def main(output: Path) -> None:
@@ -137,7 +137,7 @@ def _field_type(table: str, name: str) -> str:
         return "<type>Number</type><precision>6</precision><scale>0</scale>"
     if name in LONG_TEXTS:
         return f"<type>LongTextArea</type><length>{LONG_TEXTS[name]}</length><visibleLines>5</visibleLines>"
-    if table == "proposal" and name in RICH_TEXTS:
+    if (table, name) in RICH_TEXTS:
         return "<type>Html</type><length>32768</length><visibleLines>10</visibleLines>"
     if name == "source_url":
         return "<type>Url</type>"

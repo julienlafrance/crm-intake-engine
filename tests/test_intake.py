@@ -6,11 +6,12 @@ import threading
 import pytest
 
 import dataset
+from crm_intake.apply import apply
 from crm_intake.crm import CrmError
 from crm_intake.intake import PROCESSING, Extraction, process_source
 from crm_intake.sources import from_call, from_mail
 
-from .helpers import account, contact, extraction, loaded_crm, mail, note, person, stage
+from .helpers import account, contact, entity, extraction, fact, loaded_crm, mail, note, person, stage
 
 CALL = dataset.read("sources/call")
 
@@ -197,3 +198,35 @@ def test_a_stage_is_never_written_by_the_intake():
     said = Extraction(extraction([], stages=[stage("Brumavel", "won", "Brumavel")]))
     process_source(crm, note("Brumavel"), Agent(said))
     assert account(crm, "Brumavel")["stage"] == "review"
+
+
+def test_a_fact_carries_the_evidence_a_person_needs_to_check_it():
+    """No one validates a fact, so it keeps its quote and the second it was said."""
+    crm = loaded_crm()
+    run(crm, Agent())
+    offer = crm.find("fact", key="competitor|brumavel|solvarent capital")[0]
+    assert offer["quote"] == "dont celle de Solvarent"
+    assert (offer["source_url"], offer["spoken_at"]) == ("https://recordings.example/demo-0001?t=69", "1:09")
+    confirmed = next(f for f in crm.find("fact", type="market") if f["last_confirmed"] == "2026-11-18")
+    assert confirmed["quote"].startswith("les opticiens indépendants") and confirmed["spoken_at"] == "0:56"
+
+
+@pytest.mark.parametrize("name, account_name", [("call", "Oskervan"), ("note", "Rivandel Voiles")])
+def test_a_fact_written_by_an_approval_carries_its_evidence_too(name, account_name):
+    crm = loaded_crm()
+    process_source(crm, dataset.source(name), Agent(dataset.extraction(name)), dataset.look_up)
+    for proposal in crm.find("proposal", status="pending"):
+        crm.update("proposal", proposal["id"], {"status": "approved"})
+        apply(crm, proposal["id"])
+    facts = crm.find("fact", account_id=account(crm, account_name)["id"])
+    assert facts and all(f["quote"] in dataset.source(name).text for f in facts)
+    assert all(bool(f["spoken_at"]) == (name == "call") for f in facts)
+
+
+def test_the_period_and_unit_of_a_figure_are_kept():
+    crm = loaded_crm()
+    text = "Hestrival : 30 M€ de dette fin 2026"
+    debt = fact("Hestrival", "Debt.", text, type="figure", indicator="debt", value=30e6, unit="EUR", period="2026")
+    process_source(crm, note(text), Agent(Extraction(extraction([entity("Hestrival")], [debt]))))
+    (written,) = crm.find("fact", type="figure")
+    assert (written["period"], written["unit"]) == ("2026", "EUR")
