@@ -1,0 +1,82 @@
+{
+  "recording_id": "demo-0001",
+  "title": "Appel Maëlle Darvigeon",
+  "started_at": "2026-11-18T09:00:00Z",
+  "url": "https://recordings.example/demo-0001",
+  "recorded_by": "Basile Hautrivel",
+  "summary": "- Laundries: sales above plan\n- School furniture: three offers\n- Next call before Christmas",
+  "participants": [
+    {
+      "name": "Basile Hautrivel",
+      "email": "basile.hautrivel@alderquay.example",
+      "external": false
+    },
+    {
+      "name": "Maëlle Darvigeon",
+      "email": "maelle.darvigeon@sandriac-conseil.example",
+      "external": true
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "Maëlle Darvigeon",
+      "at": "00:00:03",
+      "text": "Bonjour Basile. Pardon pour le bruit, nous avons changé de bureaux : nous sommes au-dessus de l'atelier Pellovar, un encadreur."
+    },
+    {
+      "speaker": "Basile Hautrivel",
+      "at": "00:00:14",
+      "text": "Félicitations ! Vous avez eu mon message sur le linge hôtelier ?"
+    },
+    {
+      "speaker": "Maëlle Darvigeon",
+      "at": "00:00:19",
+      "text": "Oui, j'ai visité Oscar Vane mardi. Ils finiront l'année à cinquante-deux millions de ventes, et une sixième usine ouvre au printemps."
+    },
+    {
+      "speaker": "Basile Hautrivel",
+      "at": "00:00:34",
+      "text": "C'est mieux que prévu. Pour Oscar Vane, on démarre l'étude."
+    },
+    {
+      "speaker": "Maëlle Darvigeon",
+      "at": "00:00:41",
+      "text": "Côté signalétique, chez Escarnel, la fille du fondateur devient présidente en janvier."
+    },
+    {
+      "speaker": "Basile Hautrivel",
+      "at": "00:00:52",
+      "text": "Ah, bien. Et l'optique ?"
+    },
+    {
+      "speaker": "Maëlle Darvigeon",
+      "at": "00:00:56",
+      "text": "Chez Hestrival rien de neuf, sauf que les opticiens indépendants continuent de rejoindre des centrales d'achat."
+    },
+    {
+      "speaker": "Maëlle Darvigeon",
+      "at": "00:01:09",
+      "text": "Le mobilier scolaire bouge davantage : Brumavel a trois offres indicatives sur la table, dont celle de Solvarent."
+    },
+    {
+      "speaker": "Basile Hautrivel",
+      "at": "00:01:22",
+      "text": "Notre comité a tranché hier : Brumavel passe en revue finale."
+    },
+    {
+      "speaker": "Maëlle Darvigeon",
+      "at": "00:01:31",
+      "text": "Je préviens leur conseil. Envoyez-moi votre grille d'analyse, je la relirai."
+    },
+    {
+      "speaker": "Basile Hautrivel",
+      "at": "00:01:39",
+      "text": "Elle part ce soir, et je vous recontacte dans cinq semaines."
+    },
+    {
+      "speaker": "Maëlle Darvigeon",
+      "at": "00:01:45",
+      "text": "C'est noté, à bientôt."
+    }
+  ]
+}

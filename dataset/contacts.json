@@ -1,0 +1,156 @@
+[
+  {
+    "first_name": "Maëlle",
+    "last_name": "Darvigeon",
+    "company": "Sandriac Conseil",
+    "title": "Partner",
+    "rank": "A",
+    "owner": "Basile Hautrivel",
+    "last_contact": "2026-09-22",
+    "email": "maelle.darvigeon@sandriac-conseil.example",
+    "phone": "01 99 00 10 20"
+  },
+  {
+    "first_name": "Ophélie",
+    "last_name": "Saulneret",
+    "company": "Meridune",
+    "title": "Director",
+    "rank": "A",
+    "owner": "Honorine Daubrelin",
+    "last_contact": "2026-10-02",
+    "email": "ophelie.saulneret@meridune.example",
+    "phone": "02 61 91 11 23"
+  },
+  {
+    "first_name": "Sixte",
+    "last_name": "Talmeric",
+    "company": "Groupe Talmeric",
+    "title": "Founder",
+    "rank": "C",
+    "owner": "Elvire Quillerac",
+    "last_contact": "2026-05-11",
+    "email": "sixte.talmeric@groupe-talmeric.example",
+    "phone": "03 53 01 12 26"
+  },
+  {
+    "first_name": "Prosper",
+    "last_name": "Kelbrun",
+    "company": "Kelbrun Marine",
+    "title": "Founder",
+    "rank": "B",
+    "owner": "Honorine Daubrelin",
+    "last_contact": "2026-08-31",
+    "email": "prosper.kelbrun@kelbrun-marine.example",
+    "phone": "04 65 71 13 29"
+  },
+  {
+    "first_name": "Colombe",
+    "last_name": "Vaudrelin",
+    "company": "Quenby Harcourt",
+    "title": "Managing director",
+    "rank": "A",
+    "owner": "Elvire Quillerac",
+    "last_contact": "2026-11-05",
+    "email": "colombe.vaudrelin@quenby-harcourt.example",
+    "phone": "05 36 49 14 32"
+  },
+  {
+    "first_name": "Colombe",
+    "last_name": "Rocquevert",
+    "company": "QVN",
+    "title": "Partner",
+    "rank": "B",
+    "owner": "Tancrède Pontarsin",
+    "last_contact": "2026-07-01",
+    "email": "colombe.rocquevert@qvn.example",
+    "phone": "06 39 98 15 35"
+  },
+  {
+    "first_name": "Gaëtan",
+    "last_name": "Rocquevert",
+    "company": "Solvarent Capital",
+    "title": "Investment director",
+    "rank": "C",
+    "owner": "Elvire Quillerac",
+    "last_contact": "2026-06-10",
+    "email": "gaetan.rocquevert@solvarent-capital.example",
+    "phone": "01 99 00 16 38"
+  },
+  {
+    "first_name": "Dorian",
+    "last_name": "Escarnel",
+    "company": "Groupe Escarnel",
+    "title": "Managing director",
+    "rank": "B",
+    "owner": "Tancrède Pontarsin",
+    "last_contact": "2026-07-06",
+    "email": "dorian.escarnel@groupe-escarnel.example",
+    "phone": "02 61 91 17 41"
+  },
+  {
+    "first_name": "Wandrille",
+    "last_name": "Montescot",
+    "company": "Brumavel",
+    "title": "Finance director",
+    "rank": "B",
+    "owner": "Basile Hautrivel",
+    "last_contact": "2026-09-07",
+    "email": "wandrille.montescot@brumavel.example",
+    "phone": "03 53 01 18 44"
+  },
+  {
+    "first_name": "Zélie",
+    "last_name": "Montorgeval",
+    "company": "Pontival Dette Privée",
+    "title": "Director",
+    "rank": "B",
+    "owner": "Elvire Quillerac",
+    "last_contact": "2026-10-12",
+    "email": "zelie.montorgeval@pontival-dette-privee.example",
+    "phone": "04 65 71 19 47"
+  },
+  {
+    "first_name": "Léonie",
+    "last_name": "Bastérac",
+    "company": "Vassimont Lorieux Avocats",
+    "title": "Lawyer",
+    "rank": "C",
+    "owner": "Tancrède Pontarsin",
+    "last_contact": "2026-04-02",
+    "email": "leonie.basterac@vassimont-lorieux-avocats.example",
+    "phone": "05 36 49 20 50"
+  },
+  {
+    "first_name": "Mahaut",
+    "last_name": "Trégarvan",
+    "company": "Tirovane",
+    "title": "Managing director",
+    "rank": "C",
+    "owner": "Honorine Daubrelin",
+    "last_contact": "2026-09-14",
+    "email": "mahaut.tregarvan@tirovane.example",
+    "phone": "06 39 98 21 53"
+  },
+  {
+    "first_name": "Yanis",
+    "last_name": "Oskervan",
+    "company": "Oskervan",
+    "title": "Chairman",
+    "rank": "B",
+    "owner": "Basile Hautrivel",
+    "last_contact": "2026-06-15",
+    "email": "yanis.oskervan@oskervan.example",
+    "phone": "01 99 00 22 56"
+  },
+  {
+    "first_name": "Romane",
+    "last_name": "Pellissard",
+    "company": "Falquerol & Brès",
+    "title": "Partner",
+    "rank": "B",
+    "owner": "Elvire Quillerac",
+    "last_contact": "2026-09-30",
+    "email": "romane.pellissard@falquerol-bres.example",
+    "phone": "02 61 91 23 59"
+  }
+]

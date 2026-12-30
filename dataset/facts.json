@@ -1,0 +1,22 @@
+[
+  {
+    "account": "Tirovane",
+    "type": "mandate",
+    "linked": "Quenby Harcourt",
+    "text": "Quenby Harcourt has the mandate to sell Tirovane.",
+    "date": "2026-09-14"
+  },
+  {
+    "account": "Brumavel",
+    "type": "competitor",
+    "linked": "QVN",
+    "text": "QVN is a bidder for Brumavel.",
+    "date": "2026-09-07"
+  },
+  {
+    "account": "Hestrival Optique",
+    "type": "market",
+    "text": "Independent opticians are joining purchasing groups.",
+    "date": "2026-08-24"
+  }
+]

@@ -1,0 +1,205 @@
+{
+  "levels": {
+    "Oscar Vane": [
+      "verified",
+      []
+    ]
+  },
+  "content": {
+    "entities": [
+      {
+        "name": "Maëlle Darvigeon",
+        "type": "person",
+        "company": null,
+        "role": null,
+        "email": null,
+        "phone": null,
+        "quote": "Appel Maëlle Darvigeon",
+        "crm_record": "Maëlle Darvigeon",
+        "justification": "",
+        "level": "verified"
+      },
+      {
+        "name": "Pellovar",
+        "type": "unknown",
+        "company": null,
+        "role": null,
+        "email": null,
+        "phone": null,
+        "quote": "au-dessus de l'atelier Pellovar, un encadreur",
+        "crm_record": null,
+        "justification": "Pellovar Cosmétiques fills creams and shampoos; the source speaks of a picture framer.",
+        "level": "uncertain"
+      },
+      {
+        "name": "Oscar Vane",
+        "type": "prospect",
+        "company": null,
+        "role": null,
+        "email": null,
+        "phone": null,
+        "quote": "j'ai visité Oscar Vane mardi",
+        "crm_record": "Oskervan",
+        "justification": "Record read: commercial laundry, linen for hotels and clinics; the source speaks of hotel linen.",
+        "level": "verified"
+      },
+      {
+        "name": "Escarnel",
+        "type": "prospect",
+        "company": null,
+        "role": null,
+        "email": null,
+        "phone": null,
+        "quote": "chez Escarnel, la fille du fondateur devient présidente",
+        "crm_record": "Groupe Escarnel",
+        "justification": "",
+        "level": "verified"
+      },
+      {
+        "name": "Hestrival",
+        "type": "prospect",
+        "company": null,
+        "role": null,
+        "email": null,
+        "phone": null,
+        "quote": "Chez Hestrival rien de neuf",
+        "crm_record": "Hestrival Optique",
+        "justification": "",
+        "level": "verified"
+      },
+      {
+        "name": "Brumavel",
+        "type": "prospect",
+        "company": null,
+        "role": null,
+        "email": null,
+        "phone": null,
+        "quote": "Brumavel a trois offres indicatives sur la table",
+        "crm_record": "Brumavel",
+        "justification": "",
+        "level": "verified"
+      },
+      {
+        "name": "Solvarent",
+        "type": "investor",
+        "company": null,
+        "role": null,
+        "email": null,
+        "phone": null,
+        "quote": "dont celle de Solvarent",
+        "crm_record": "Solvarent Capital",
+        "justification": "",
+        "level": "verified"
+      }
+    ],
+    "facts": [
+      {
+        "entity": "Oscar Vane",
+        "type": "figure",
+        "indicator": "revenue",
+        "linked_entity": null,
+        "period": "2026",
+        "text": "Oscar Vane expects sales of EUR 52 million this year.",
+        "value": 52000000,
+        "unit": "EUR",
+        "classification": "internal",
+        "quote": "Ils finiront l'année à cinquante-deux millions de ventes"
+      },
+      {
+        "entity": "Oscar Vane",
+        "type": "other",
+        "indicator": null,
+        "linked_entity": null,
+        "period": null,
+        "text": "Oscar Vane opens a sixth plant in the spring.",
+        "value": null,
+        "unit": null,
+        "classification": "internal",
+        "quote": "une sixième usine ouvre au printemps"
+      },
+      {
+        "entity": "Escarnel",
+        "type": "other",
+        "indicator": null,
+        "linked_entity": null,
+        "period": null,
+        "text": "The founder's daughter becomes chairwoman of Escarnel in January.",
+        "value": null,
+        "unit": null,
+        "classification": "internal",
+        "quote": "la fille du fondateur devient présidente en janvier"
+      },
+      {
+        "entity": "Hestrival",
+        "type": "market",
+        "indicator": null,
+        "linked_entity": null,
+        "period": null,
+        "text": "Independent opticians keep joining purchasing groups.",
+        "value": null,
+        "unit": null,
+        "classification": "internal",
+        "quote": "les opticiens indépendants continuent de rejoindre des centrales d'achat"
+      },
+      {
+        "entity": "Brumavel",
+        "type": "process",
+        "indicator": null,
+        "linked_entity": null,
+        "period": null,
+        "text": "Brumavel has three indicative offers.",
+        "value": null,
+        "unit": null,
+        "classification": "internal",
+        "quote": "Brumavel a trois offres indicatives sur la table"
+      },
+      {
+        "entity": "Brumavel",
+        "type": "competitor",
+        "indicator": null,
+        "linked_entity": "Solvarent",
+        "period": null,
+        "text": "Solvarent made an offer for Brumavel.",
+        "value": null,
+        "unit": null,
+        "classification": "sensitive",
+        "quote": "dont celle de Solvarent"
+      },
+      {
+        "entity": "Hestrival",
+        "type": "figure",
+        "indicator": "ebitda",
+        "linked_entity": null,
+        "period": null,
+        "text": "Hestrival expects an EBITDA of EUR 19 million.",
+        "value": 19000000,
+        "unit": "EUR",
+        "classification": "internal",
+        "quote": "Hestrival annonce dix-neuf millions d'EBITDA"
+      }
+    ],
+    "stage_suggestions": [
+      {
+        "entity": "Oscar Vane",
+        "stage": "review",
+        "justification": "The team starts the review.",
+        "quote": "Pour Oscar Vane, on démarre l'étude"
+      },
+      {
+        "entity": "Brumavel",
+        "stage": "final_review",
+        "justification": "The committee decided it.",
+        "quote": "Brumavel passe en revue finale"
+      }
+    ],
+    "commitments": [
+      {
+        "entity": "Maëlle Darvigeon",
+        "expression": "dans cinq semaines",
+        "action": "follow_up",
+        "topic": "Her comments on the analysis grid.",
+        "quote": "je vous recontacte dans cinq semaines"
+      }
+    ]
+  }
+}

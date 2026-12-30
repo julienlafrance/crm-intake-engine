@@ -1,0 +1,16 @@
+[
+  {
+    "subject": "Contact Prosper Kelbrun: autumn boat show",
+    "kind": "follow_up",
+    "due_date": "2026-11-25",
+    "contact": "Prosper Kelbrun",
+    "responsible": "Honorine Daubrelin"
+  },
+  {
+    "subject": "Review Hestrival Optique: financing",
+    "kind": "review",
+    "due_date": "2026-11-23",
+    "account": "Hestrival Optique",
+    "responsible": "Elvire Quillerac"
+  }
+]

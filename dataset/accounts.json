@@ -1,0 +1,275 @@
+[
+  {
+    "name": "Groupe Talmeric",
+    "aliases": [
+      "Talmeric"
+    ],
+    "kind": "prospect",
+    "stage": "lost",
+    "sector": "Stage lighting",
+    "description": "Hires and installs lighting for theatres and concert halls",
+    "revenue": 27000000,
+    "ebitda": 4000000,
+    "capex": 2000000,
+    "process": "primary",
+    "owner": "Elvire Quillerac",
+    "lead_date": "2025-11-03",
+    "qualified_date": "2026-01-20",
+    "lost_date": "2026-05-11"
+  },
+  {
+    "name": "Oskervan",
+    "aliases": [],
+    "kind": "prospect",
+    "stage": "qualified",
+    "sector": "Commercial laundry",
+    "description": "Washes linen for hotels and clinics in five plants",
+    "revenue": 46000000,
+    "ebitda": 8000000,
+    "capex": 5000000,
+    "process": "primary",
+    "owner": "Basile Hautrivel",
+    "lead_date": "2026-03-02",
+    "qualified_date": "2026-06-15"
+  },
+  {
+    "name": "Brumavel",
+    "aliases": [],
+    "kind": "prospect",
+    "stage": "review",
+    "sector": "School furniture",
+    "description": "Makes desks and chairs for schools",
+    "revenue": 61000000,
+    "ebitda": 7000000,
+    "capex": 1500000,
+    "process": "secondary",
+    "owner": "Basile Hautrivel",
+    "lead_date": "2026-02-09",
+    "qualified_date": "2026-04-13",
+    "review_date": "2026-09-07"
+  },
+  {
+    "name": "Tirovane",
+    "aliases": [],
+    "kind": "prospect",
+    "stage": "lead",
+    "sector": "Bicycle components",
+    "description": "Makes hubs and brakes for bicycle brands",
+    "revenue": 88000000,
+    "ebitda": 12000000,
+    "capex": 6000000,
+    "process": "primary",
+    "owner": "Honorine Daubrelin",
+    "lead_date": "2026-09-14"
+  },
+  {
+    "name": "Groupe Escarnel",
+    "aliases": [
+      "Escarnel"
+    ],
+    "kind": "prospect",
+    "stage": "lead",
+    "sector": "Signs and wayfinding",
+    "description": "Designs signs for stations and hospitals",
+    "revenue": 33000000,
+    "ebitda": 5000000,
+    "capex": 800000,
+    "process": "primary",
+    "owner": "Tancrède Pontarsin",
+    "lead_date": "2026-07-06"
+  },
+  {
+    "name": "Pellovar Cosmétiques",
+    "aliases": [],
+    "kind": "prospect",
+    "stage": "lead",
+    "sector": "Private-label cosmetics",
+    "description": "Fills creams and shampoos for pharmacy brands",
+    "revenue": 54000000,
+    "ebitda": 6000000,
+    "capex": 2400000,
+    "process": "primary",
+    "owner": "Honorine Daubrelin",
+    "lead_date": "2026-10-05"
+  },
+  {
+    "name": "Hestrival Optique",
+    "aliases": [
+      "Hestrival"
+    ],
+    "kind": "prospect",
+    "stage": "final_review",
+    "sector": "Optical laboratories",
+    "description": "Cuts prescription lenses for independent opticians",
+    "revenue": 72000000,
+    "ebitda": 14000000,
+    "capex": 4000000,
+    "process": "secondary",
+    "owner": "Elvire Quillerac",
+    "lead_date": "2025-10-06",
+    "qualified_date": "2025-12-08",
+    "review_date": "2026-03-16",
+    "final_review_date": "2026-08-24"
+  },
+  {
+    "name": "Sorguevine",
+    "aliases": [],
+    "kind": "prospect",
+    "stage": "dormant",
+    "sector": "Bottle closures",
+    "description": "Makes corks and capsules for wine estates",
+    "revenue": 38000000,
+    "ebitda": 5000000,
+    "capex": 2000000,
+    "process": "primary",
+    "owner": "Tancrède Pontarsin",
+    "lead_date": "2025-09-15",
+    "dormant_date": "2026-02-23"
+  },
+  {
+    "name": "Kelbrun Marine",
+    "aliases": [],
+    "kind": "prospect",
+    "stage": "qualified",
+    "sector": "Boat equipment",
+    "description": "Makes winches and hatches for sailing boats",
+    "revenue": 29000000,
+    "ebitda": 4000000,
+    "capex": 1000000,
+    "process": "primary",
+    "owner": "Honorine Daubrelin",
+    "lead_date": "2026-05-18",
+    "qualified_date": "2026-08-31"
+  },
+  {
+    "name": "Lormazan",
+    "aliases": [],
+    "kind": "prospect",
+    "stage": "won",
+    "sector": "Playground equipment",
+    "description": "Builds playgrounds for towns",
+    "revenue": 44000000,
+    "ebitda": 7000000,
+    "capex": 1200000,
+    "process": null,
+    "owner": "Elvire Quillerac",
+    "lead_date": "2024-10-07",
+    "qualified_date": "2024-12-02",
+    "review_date": "2025-02-17",
+    "final_review_date": "2025-05-12"
+  },
+  {
+    "name": "Orvanche Textile",
+    "aliases": [],
+    "kind": "prospect",
+    "stage": "lead",
+    "sector": "Technical fabrics",
+    "description": "Weaves flame-resistant fabrics for workwear",
+    "revenue": 41000000,
+    "ebitda": 6000000,
+    "capex": 3000000,
+    "process": "primary",
+    "owner": "Basile Hautrivel",
+    "lead_date": "2026-10-19",
+    "mail_host": "orvanche-textile.example"
+  },
+  {
+    "name": "Dravicourt Jouets",
+    "aliases": [],
+    "kind": "prospect",
+    "stage": "lost",
+    "sector": "Wooden toys",
+    "description": "Makes wooden toys sold in shops",
+    "revenue": 19000000,
+    "ebitda": 2000000,
+    "capex": 400000,
+    "process": "primary",
+    "owner": "Tancrède Pontarsin",
+    "lead_date": "2026-01-12",
+    "lost_date": "2026-03-30"
+  },
+  {
+    "name": "Quenby Harcourt",
+    "aliases": [
+      "Quenby"
+    ],
+    "kind": "partner",
+    "subtype": "investment_bank",
+    "description": "Sell-side mandates, mid-market"
+  },
+  {
+    "name": "Falquerol & Brès",
+    "aliases": [
+      "Falquerol"
+    ],
+    "kind": "partner",
+    "subtype": "investment_bank",
+    "description": "Sell-side mandates, small companies"
+  },
+  {
+    "name": "Meridune",
+    "aliases": [
+      "Meridune"
+    ],
+    "kind": "partner",
+    "subtype": "investment_bank",
+    "description": "Sell-side mandates in consumer goods"
+  },
+  {
+    "name": "QVN",
+    "aliases": [
+      "QVN"
+    ],
+    "kind": "partner",
+    "subtype": "investor",
+    "description": "Growth fund"
+  },
+  {
+    "name": "Solvarent Capital",
+    "aliases": [
+      "Solvarent"
+    ],
+    "kind": "partner",
+    "subtype": "investor",
+    "description": "Buy-out fund"
+  },
+  {
+    "name": "Sandriac Conseil",
+    "aliases": [
+      "Sandriac"
+    ],
+    "kind": "partner",
+    "subtype": "financial_adviser",
+    "description": "Advises owners who prepare a sale"
+  },
+  {
+    "name": "Vassimont Lorieux Avocats",
+    "aliases": [],
+    "kind": "partner",
+    "subtype": "law_firm",
+    "description": "Transactions"
+  },
+  {
+    "name": "Harcival Avocats",
+    "aliases": [],
+    "kind": "partner",
+    "subtype": "law_firm",
+    "description": "Company law"
+  },
+  {
+    "name": "Pontival Dette Privée",
+    "aliases": [
+      "Pontival"
+    ],
+    "kind": "partner",
+    "subtype": "lender",
+    "description": "Private debt"
+  },
+  {
+    "name": "Ardévane",
+    "aliases": [],
+    "kind": "partner",
+    "subtype": "other",
+    "description": "Market studies"
+  }
+]

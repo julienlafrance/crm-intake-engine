@@ -1,0 +1,103 @@
+{
+  "levels": {},
+  "content": {
+    "entities": [
+      {
+        "name": "Prosper Kelbrun",
+        "type": "person",
+        "company": "Kelbrun Marine",
+        "role": null,
+        "email": null,
+        "phone": null,
+        "quote": "Réunion Prosper Kelbrun (Kelbrun Marine)",
+        "crm_record": "Prosper Kelbrun",
+        "justification": "",
+        "level": "verified"
+      },
+      {
+        "name": "Kelbrun Marine",
+        "type": "prospect",
+        "company": null,
+        "role": null,
+        "email": null,
+        "phone": null,
+        "quote": "atelier de Kelbrun Marine",
+        "crm_record": "Kelbrun Marine",
+        "justification": "",
+        "level": "verified"
+      },
+      {
+        "name": "Ilan Verdorgne",
+        "type": "person",
+        "company": "Kelbrun Marine",
+        "role": "Operations director",
+        "email": null,
+        "phone": null,
+        "quote": "Ilan Verdorgne prend la direction industrielle de Kelbrun Marine",
+        "crm_record": null,
+        "justification": "No one of that name at Kelbrun Marine.",
+        "level": "new"
+      },
+      {
+        "name": "Rivandel Voiles",
+        "type": "prospect",
+        "company": null,
+        "role": null,
+        "email": null,
+        "phone": null,
+        "quote": "Rivandel Voiles, qui coud des voiles",
+        "crm_record": null,
+        "justification": "No company looks like Rivandel Voiles.",
+        "level": "new"
+      }
+    ],
+    "facts": [
+      {
+        "entity": "Kelbrun Marine",
+        "type": "figure",
+        "indicator": "ebitda",
+        "linked_entity": null,
+        "period": null,
+        "text": "Kelbrun Marine expects an EBITDA of EUR 5.2 million.",
+        "value": 5200000,
+        "unit": "EUR",
+        "classification": "internal",
+        "quote": "5,2 M€ d'EBITDA attendus"
+      },
+      {
+        "entity": "Kelbrun Marine",
+        "type": "other",
+        "indicator": null,
+        "linked_entity": null,
+        "period": null,
+        "text": "The founder would like to buy Rivandel Voiles.",
+        "value": null,
+        "unit": null,
+        "classification": "sensitive",
+        "quote": "Prosper aimerait racheter Rivandel Voiles"
+      },
+      {
+        "entity": "Rivandel Voiles",
+        "type": "figure",
+        "indicator": "headcount",
+        "linked_entity": null,
+        "period": null,
+        "text": "Rivandel Voiles has 90 employees.",
+        "value": 90,
+        "unit": null,
+        "classification": "internal",
+        "quote": "qui coud des voiles à quatre-vingt-dix personnes"
+      }
+    ],
+    "stage_suggestions": [],
+    "commitments": [
+      {
+        "entity": "Prosper Kelbrun",
+        "expression": "après l'été",
+        "action": "follow_up",
+        "topic": "The purchase of Rivandel Voiles.",
+        "quote": "lui reparler de ce projet après l'été"
+      }
+    ]
+  }
+}
