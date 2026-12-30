@@ -1,7 +1,7 @@
 """The answer was yes: replay what waited on the question "is this the same company?".
 
 The same `plan()` runs again on the held statements, with the confirmed name taken as an alias of the record. Facts
-follow the usual rules (a known one is confirmed). A stage or a task becomes a proposal of its own:
+follow the usual rules (a known one is confirmed). A stage, a task or a new figure becomes a proposal of its own:
 confirming a name never commits a deal.
 """
 
@@ -17,7 +17,7 @@ from .sources import Source, SourceLink
 from .text import plural
 
 # What an approval still leaves to a person; the question itself is answered.
-SEPARATE = {"change_stage": "stage change", "create_task": "task"}
+SEPARATE = {"change_stage": "stage change", "create_task": "task", "update_field": "field update"}
 HELD_ONLY = ("linked_record", "linked_to_confirm", "subject_record", "link")
 
 

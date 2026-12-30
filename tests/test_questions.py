@@ -150,3 +150,12 @@ def test_the_agent_s_failed_checks_are_shown():
     guess = suggestion("Oskervan") | {"failed_checks": ["record not read during this run"]}
     question = decide(TEXT, extraction([HEARD]), {"Oskerban": guess}).proposals[0]
     assert question.level == "uncertain" and question.failed_checks == ["record not read during this run"]
+
+
+def test_a_figure_that_contradicts_the_account_is_proposed_after_the_answer():
+    text = "Oskerban : 52 M€ de ventes"
+    revenue = fact("Oskerban", "Revenue is 52 million.", text, type="figure", indicator="revenue", value=52e6)
+    crm, message = answered(extraction([HEARD | {"quote": text}], [revenue]), text=text)
+    (update,) = crm.find("proposal", kind="update_field")
+    assert "field update proposed separately" in message and update["quote"] == text
+    assert account(crm, "Oskervan")["revenue"] == 46_000_000
