@@ -134,7 +134,8 @@ def _compared_with_field(ctx: Context, fact: dict, account: dict) -> bool:
         if round_significant(current) == round_significant(float(value)):
             _already_known(ctx, fact, f"{account['name']}: {label} {euros(value)}")
         else:
-            _propose_update(ctx, fact, account, field, value, f"{label} {euros(current)} to {euros(value)}")
+            period = f" ({fact['period']})" if fact.get("period") else ""
+            _propose_update(ctx, fact, account, field, value, f"{label} {euros(current)} to {euros(value)}{period}")
         return True
     if fact["type"] == "process" and account.get("process"):
         kinds = {PROCESS_KINDS[w] for w in re.findall(r"[a-z]+", plain(fact["text"])) if w in PROCESS_KINDS}

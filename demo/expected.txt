@@ -26,8 +26,8 @@ Proposed, waiting for a person:
   - [create_task] follow up Maëlle Darvigeon, due 2026-12-23, for Basile Hautrivel: Her comments on the analysis grid.
       quote: je vous recontacte dans cinq semaines
 Left out:
-  - fact "Oscar Vane expects sales of EUR 52 million this year.": waits for the answer about "Oscar Vane"
-      quote: Ils finiront l'année à cinquante-deux millions de ventes
+  - fact "Oscar Vane closed its year with sales of EUR 52 million.": waits for the answer about "Oscar Vane"
+      quote: Ils ont clos l'année à cinquante-deux millions de ventes
   - fact "Oscar Vane opens a sixth plant in the spring.": waits for the answer about "Oscar Vane"
       quote: une sixième usine ouvre au printemps
   - stage "Oscar Vane to review": waits for the answer about "Oscar Vane"
@@ -48,8 +48,8 @@ Proposed, waiting for a person:
       quote: Ilan Verdorgne prend la direction industrielle de Kelbrun Marine
   - [create_account] create the account Rivandel Voiles (prospect), found in the company registry: registry number 000417293, RIVANDEL VOILES, VALBRESSON, 50-99 employees; with 1 fact
       quote: Rivandel Voiles, qui coud des voiles
-  - [update_field] Kelbrun Marine, EBITDA EUR 4,000,000 to EUR 5,200,000
-      quote: 5,2 M€ d'EBITDA attendus
+  - [update_field] Kelbrun Marine, EBITDA EUR 4,000,000 to EUR 5,200,000 (year to September 2026)
+      quote: 5,2 M€ d'EBITDA sur l'exercice clos en septembre
   - [create_task] follow up Prosper Kelbrun, due 2027-09-15, for Honorine Daubrelin: The purchase of Rivandel Voiles.
       quote: lui reparler de ce projet après l'été
 Left out:

@@ -29,7 +29,7 @@ def fact_key(
 ) -> str | None:
     """Key of a structured fact, None for the types without one.
 
-    - figure: company, indicator and rounded value; the period is an attribute, not a part of the key;
+    - figure: company, indicator and rounded value; the period is stored with the fact, not in its key;
     - mandate, competitor, ownership: company and linked company ("mandate|tirovane|quenby harcourt").
     """
     if fact_type not in KEYED_FACT_TYPES:

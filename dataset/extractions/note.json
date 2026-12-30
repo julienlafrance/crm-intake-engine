@@ -57,12 +57,12 @@
         "type": "figure",
         "indicator": "ebitda",
         "linked_entity": null,
-        "period": null,
-        "text": "Kelbrun Marine expects an EBITDA of EUR 5.2 million.",
+        "period": "year to September 2026",
+        "text": "Kelbrun Marine made an EBITDA of EUR 5.2 million.",
         "value": 5200000,
         "unit": "EUR",
         "classification": "internal",
-        "quote": "5,2 M€ d'EBITDA attendus"
+        "quote": "5,2 M€ d'EBITDA sur l'exercice clos en septembre"
       },
       {
         "entity": "Kelbrun Marine",

@@ -99,11 +99,11 @@
         "indicator": "revenue",
         "linked_entity": null,
         "period": "2026",
-        "text": "Oscar Vane expects sales of EUR 52 million this year.",
+        "text": "Oscar Vane closed its year with sales of EUR 52 million.",
         "value": 52000000,
         "unit": "EUR",
         "classification": "internal",
-        "quote": "Ils finiront l'année à cinquante-deux millions de ventes"
+        "quote": "Ils ont clos l'année à cinquante-deux millions de ventes"
       },
       {
         "entity": "Oscar Vane",
