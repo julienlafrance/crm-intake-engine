@@ -16,7 +16,7 @@ from .crm.base import STAGE_DATES
 from .execute import link_note
 from .planning.wording import stage_label
 from .replay import replay_waiting
-from .resolution import NEAR_IDENTICAL, Known, account_key, contact_key, match
+from .resolution import CANDIDATE, CERTAIN, Known, account_key, contact_key, match
 from .text import plain, plural
 
 
@@ -157,8 +157,10 @@ def _existing_account(crm: Crm, values: dict, number: str | None) -> tuple[dict 
         if same:
             return same, why
     found = match(values["name"], [Known(a["name"], tuple(a["aliases"] or ()), a) for a in accounts])
-    if found.matches and found.score >= NEAR_IDENTICAL:
+    if found.status == CERTAIN:
         return found.records[0], found.reason
+    if found.status == CANDIDATE:  # unknown when it was proposed, so this look-alike is recent
+        raise CrmError(f'"{values["name"]}" looks like {" or ".join(found.names)}, added since: decide by hand')
     return None, ""
 
 

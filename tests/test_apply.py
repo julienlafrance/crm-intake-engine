@@ -128,3 +128,11 @@ def test_a_failure_keeps_the_proposal_and_says_what_was_done():
     crm.update("proposal", proposal, {"status": "approved"})
     assert apply(crm, proposal).outcome == "applied"
     assert len(crm.find("account", name="Rivandel Voiles")) == 1 and contact(crm, "Ilan Verdorgne")
+
+
+def test_a_look_alike_added_meanwhile_stops_the_creation():
+    crm, proposal = proposed("create_account", *RIVANDEL)
+    crm.create("account", {"name": "Rivandele Voiles"})
+    outcome = apply(crm, proposal)
+    assert outcome.outcome == "error" and "looks like Rivandele Voiles" in outcome.message
+    assert crm.find("account", name="Rivandel Voiles") == []
