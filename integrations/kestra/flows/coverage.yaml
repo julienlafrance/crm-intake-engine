@@ -1,0 +1,24 @@
+id: coverage
+namespace: crm.intake
+description: |
+  Every Monday, a reminder for each contact silent for longer than their rank allows. No model is called.
+
+tasks:
+  - id: coverage
+    type: io.kestra.plugin.scripts.shell.Commands
+    containerImage: crm-intake:local
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      pullPolicy: NEVER
+    env:
+      SF_DOMAIN: "{{ secret('SF_DOMAIN') }}"
+      SF_CLIENT_ID: "{{ secret('SF_CLIENT_ID') }}"
+      SF_CLIENT_SECRET: "{{ secret('SF_CLIENT_SECRET') }}"
+    commands:
+      - crm-intake coverage
+
+triggers:
+  - id: monday-morning
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 8 * * 1"
+    timezone: Europe/Paris

@@ -1,0 +1,31 @@
+id: apply-approved
+namespace: crm.intake
+description: |
+  Applies the approved proposals. One run at a time: a second one waits, so that two applications never write
+  together. The CRM can call the webhook when a person approves; the schedule works without it.
+
+concurrency:
+  limit: 1
+  behavior: QUEUE
+
+tasks:
+  - id: apply
+    type: io.kestra.plugin.scripts.shell.Commands
+    containerImage: crm-intake:local
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      pullPolicy: NEVER
+    env:
+      SF_DOMAIN: "{{ secret('SF_DOMAIN') }}"
+      SF_CLIENT_ID: "{{ secret('SF_CLIENT_ID') }}"
+      SF_CLIENT_SECRET: "{{ secret('SF_CLIENT_SECRET') }}"
+    commands:
+      - crm-intake apply-approved
+
+triggers:
+  - id: proposal-approved
+    type: io.kestra.plugin.core.trigger.Webhook
+    key: "{{ secret('APPROVAL_WEBHOOK_KEY') }}"
+  - id: every-quarter-hour
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "*/15 * * * *"

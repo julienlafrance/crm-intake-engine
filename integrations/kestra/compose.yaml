@@ -1,0 +1,56 @@
+# Kestra and its database, for a trial on one machine. Adapted from the docker-compose.yml of kestra-io/kestra, tag
+# v2.0.4: fixed images, authentication, local port only. Set the three variables in a .env file beside this one, and
+# the flows' secrets as SECRET_<NAME> variables, base64-encoded, in secrets.env.
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: kestra
+      POSTGRES_USER: kestra
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+
+  kestra:
+    image: kestra/kestra:v2.0.4
+    command: server standalone
+    user: root # the Docker task runner needs the socket
+    env_file:
+      - path: secrets.env
+        required: false
+    environment:
+      KESTRA_CONFIGURATION: |
+        datasources:
+          postgres:
+            url: jdbc:postgresql://postgres:5432/kestra
+            driverClassName: org.postgresql.Driver
+            username: kestra
+            password: ${POSTGRES_PASSWORD}
+        kestra:
+          server:
+            basic-auth:
+              username: ${KESTRA_USER}
+              password: ${KESTRA_PASSWORD}
+          repository:
+            type: postgres
+          queue:
+            type: postgres
+          storage:
+            type: local
+            local:
+              base-path: /app/storage
+          tasks:
+            tmp-dir:
+              path: /tmp/kestra-wd/tmp
+    volumes:
+      - kestra-data:/app/storage
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /tmp/kestra-wd:/tmp/kestra-wd
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - postgres
+
+volumes:
+  postgres-data:
+  kestra-data:

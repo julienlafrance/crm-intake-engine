@@ -1,0 +1,26 @@
+id: process-source
+namespace: crm.intake
+description: |
+  A recording tool posts a call to the webhook. The engine locks the source, reads it, writes what is certain and
+  proposes the rest. The same payload delivered twice is processed once.
+
+tasks:
+  - id: process
+    type: io.kestra.plugin.scripts.shell.Commands
+    containerImage: crm-intake:local
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      pullPolicy: NEVER
+    env:
+      PAYLOAD: "{{ trigger.body }}"
+      SF_DOMAIN: "{{ secret('SF_DOMAIN') }}"
+      SF_CLIENT_ID: "{{ secret('SF_CLIENT_ID') }}"
+      SF_CLIENT_SECRET: "{{ secret('SF_CLIENT_SECRET') }}"
+      ANTHROPIC_API_KEY: "{{ secret('ANTHROPIC_API_KEY') }}"
+    commands:
+      - crm-intake process --from-env PAYLOAD
+
+triggers:
+  - id: recording-ready
+    type: io.kestra.plugin.core.trigger.Webhook
+    key: "{{ secret('RECORDING_WEBHOOK_KEY') }}"
