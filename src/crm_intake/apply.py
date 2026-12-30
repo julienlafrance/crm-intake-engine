@@ -57,7 +57,7 @@ def _change_stage(crm: Crm, values: dict, proposal: dict) -> list[str]:
     if account["stage"] == values["to"]:
         return [f"{account['name']} is already {stage_label(values['to'])}"]
     fields = {"stage": values["to"]}
-    date_field = None if values["to"] == "lost" else STAGE_DATES.get(values["to"])
+    date_field = STAGE_DATES.get(values["to"])
     if date_field and not account[date_field]:
         fields[date_field] = values["date"]
     crm.update("account", account["id"], fields)

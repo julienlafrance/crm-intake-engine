@@ -45,6 +45,12 @@ def test_a_stage_change_sets_the_stage_and_its_date_once():
     assert apply(crm, proposal).outcome == "already_applied" and account(crm, "Tirovane")["stage"] == "review"
 
 
+def test_a_lost_deal_keeps_the_day_it_was_lost():
+    crm, proposal = proposed("change_stage", TIROVANE, stages=[stage("Tirovane", "lost", "Tirovane")])
+    apply(crm, proposal)
+    assert account(crm, "Tirovane")["lost_date"] == "2026-11-18"
+
+
 def test_a_change_already_made_by_hand_is_reported_not_repeated():
     crm, proposal = proposed("change_stage", TIROVANE, stages=[stage("Tirovane", "qualified", "Tirovane")])
     crm.update("account", account(crm, "Tirovane")["id"], {"stage": "qualified"})
