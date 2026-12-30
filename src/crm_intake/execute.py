@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from .activity import log_mail
@@ -27,10 +28,27 @@ class Written:
     obsolete: list[str] = field(default_factory=list)
 
 
-def execute(crm: Crm, source: Source, plan: Plan, snapshot: Snapshot, note_id: str | None) -> Written:
-    """note_id: the note of an earlier version of this source, rewritten rather than duplicated."""
+def execute(
+    crm: Crm,
+    source: Source,
+    plan: Plan,
+    snapshot: Snapshot,
+    note_id: str | None,
+    on_note: Callable[[str], None] = lambda _: None,
+) -> Written:
+    """note_id: the note of an earlier version or attempt, rewritten rather than duplicated.
+
+    on_note is called with the id of a new note as soon as it exists.
+    """
     title = note_title(source, plan, snapshot)
-    written = Written(note_id=_write_note(crm, source, plan, note_id, title))
+    if note_id is None and not plan.empty:
+        note_id = crm.create("note", {"title": title, "body": source.body_html})
+        on_note(note_id)
+    elif note_id:
+        crm.update("note", note_id, {"body": source.body_html})
+    written = Written(note_id=note_id)
+    for record_id in [*plan.link_accounts.values(), *plan.link_contacts.values()]:
+        link_note(crm, note_id, record_id)
     for contact in plan.last_contact:
         crm.update("contact", contact["id"], {"last_contact": contact["new"]})
     for mail in plan.mail_tasks:
@@ -41,18 +59,6 @@ def execute(crm: Crm, source: Source, plan: Plan, snapshot: Snapshot, note_id: s
         _write_proposal(crm, source, proposal, written)
     _retire_vanished(crm, source, plan, written)
     return written
-
-
-def _write_note(crm: Crm, source: Source, plan: Plan, note_id: str | None, title: str) -> str | None:
-    if note_id:
-        crm.update("note", note_id, {"body": source.body_html})
-    elif plan.empty:
-        return None
-    else:
-        note_id = crm.create("note", {"title": title, "body": source.body_html})
-    for record_id in [*plan.link_accounts.values(), *plan.link_contacts.values()]:
-        link_note(crm, note_id, record_id)
-    return note_id
 
 
 def link_note(crm: Crm, note_id: str, record_id: str) -> bool:

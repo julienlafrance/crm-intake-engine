@@ -2,7 +2,8 @@
 
 The lock comes first and rests on a unique key, so a webhook delivered twice is processed once, even when both
 deliveries arrive together. The same content stops there, before any call to a model. A failure releases the lock:
-the source can be processed again, and the unique keys prevent duplicates.
+the source can be processed again. The note already written is found through the source, the rest through unique
+keys or a comparison, so a retry leaves no duplicate.
 """
 
 from __future__ import annotations
@@ -55,6 +56,12 @@ def process_source(
     lock = _take_lock(crm, source)
     if lock.taken_by_other:
         return Result(source, "already_processed", lock.version)
+
+    def keep_note(note_id: str) -> None:
+        """A note has no unique key: whoever processes the source again must find the one already written."""
+        lock.note_id = note_id
+        crm.update("source", lock.record_id, {"note_id": note_id})
+
     try:
         snapshot = Snapshot.load(crm)
         extraction = extract(source, crm, snapshot)
@@ -62,7 +69,7 @@ def process_source(
         unknown = companies_to_check(source, extraction.content, snapshot, suggestions)
         answers = {name: look_up(name) for name in unknown}
         decided = plan(source, extraction.content, snapshot, answers, suggestions)
-        written = execute(crm, source, decided, snapshot, lock.note_id)
+        written = execute(crm, source, decided, snapshot, lock.note_id, on_note=keep_note)
         crm.update(
             "source",
             lock.record_id,
@@ -75,7 +82,7 @@ def process_source(
             },
         )
     except Exception:
-        crm.update("source", lock.record_id, {"content_hash": lock.previous_hash})
+        crm.update("source", lock.record_id, {"content_hash": lock.previous_hash, "note_id": lock.note_id})
         raise
     status = "processed" if written.note_id else "nothing_relevant"
     return Result(source, status, lock.version, decided, written)

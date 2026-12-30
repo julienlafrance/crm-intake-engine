@@ -6,6 +6,7 @@ import threading
 import pytest
 
 import dataset
+from crm_intake.crm import CrmError
 from crm_intake.intake import PROCESSING, Extraction, process_source
 from crm_intake.sources import from_call, from_mail
 
@@ -65,6 +66,65 @@ def test_a_failure_releases_the_source():
         run(crm, Agent(error=RuntimeError("the API is down")))
     assert crm.find("source")[0]["content_hash"] is None
     assert run(crm, Agent()).status == "processed"
+
+
+class Outage:
+    """Lets `writes` writes through to a CRM, then fails once."""
+
+    def __init__(self, crm, writes):
+        self.crm, self.left = crm, writes
+
+    def __getattr__(self, name):
+        method = getattr(self.crm, name)
+        if name not in ("create", "update", "upsert"):
+            return method
+
+        def write(*args):
+            self.left -= 1
+            if self.left == -1:
+                raise CrmError("the CRM is down")
+            return method(*args)
+
+        return write
+
+
+@pytest.mark.parametrize("name", ["call", "note", "mail"])
+def test_a_failure_at_any_write_leaves_no_duplicate_after_a_retry(name):
+    def intake(crm):
+        return process_source(crm, dataset.source(name), Agent(dataset.extraction(name)), dataset.look_up)
+
+    clean = loaded_crm()
+    intake(clean)
+    failures = 0
+    while True:
+        crm = loaded_crm()
+        outage = Outage(crm, failures)
+        try:
+            intake(outage)
+            break
+        except CrmError:
+            assert intake(crm).status == "processed"
+            assert counts(crm) == counts(clean), f"after a failure at write {failures + 1}"
+            failures += 1
+    assert failures >= 6  # every write of the run was made to fail once
+
+
+def test_a_killed_process_leaves_one_note():
+    """Killed between two writes: no handler runs, the lock stays until it expires."""
+    crm = loaded_crm()
+
+    class Killed(BaseException):
+        pass
+
+    def killed(table, *_):
+        raise Killed
+
+    crm.upsert = killed  # the first structured fact, after the note
+    with pytest.raises(Killed):
+        run(crm, Agent())
+    del crm.upsert
+    next(iter(crm._rows["source"].values()))["modified_at"] = "2020-01-01T00:00:00+00:00"
+    assert run(crm, Agent()).status == "processed" and counts(crm)["note"] == 1
 
 
 def test_a_crash_leaves_a_lock_that_expires():
