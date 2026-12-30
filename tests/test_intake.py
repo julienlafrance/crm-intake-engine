@@ -195,8 +195,8 @@ def test_a_stage_is_never_written_by_the_intake():
     crm = loaded_crm()
     run(crm, Agent())
     assert account(crm, "Brumavel")["stage"] == "review"
-    said = Extraction(extraction([], stages=[stage("Brumavel", "won", "Brumavel")]))
-    process_source(crm, note("Brumavel"), Agent(said))
+    said = Extraction(extraction([], stages=[stage("Brumavel", "won", "Brumavel avance")]))
+    process_source(crm, note("Brumavel avance"), Agent(said))
     assert account(crm, "Brumavel")["stage"] == "review"
 
 

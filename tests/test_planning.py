@@ -161,29 +161,34 @@ def test_a_known_fact_is_confirmed_whatever_its_wording():
 
 def test_a_free_text_fact_is_compared_by_its_words():
     known = "Independent opticians are now joining purchasing groups."
-    said = [fact("Hestrival", known, "Hestrival", type="market"), fact("Hestrival", "The factory moves.", "Hestrival")]
-    decided = decide("Hestrival", extraction([entity("Hestrival")], said))
+    said = [
+        fact("Hestrival", known, "Hestrival avance", type="market"),
+        fact("Hestrival", "The factory moves.", "Hestrival avance"),
+    ]
+    decided = decide("Hestrival avance", extraction([entity("Hestrival")], said))
     assert len(decided.facts_confirm) == 1
     assert [f["text"] for f in decided.facts_create] == ["The factory moves."]
 
 
 @pytest.mark.parametrize("value, proposed", [(12_000_000, False), (12_300_000, False), (15_000_000, True)])
 def test_a_figure_is_compared_with_the_account(value, proposed):
-    said = fact("Tirovane", "EBITDA.", "Tirovane", type="figure", indicator="ebitda", value=value)
-    decided = decide("Tirovane", extraction([TIROVANE], [said]))
+    said = fact("Tirovane", "EBITDA.", "Tirovane avance", type="figure", indicator="ebitda", value=value)
+    decided = decide("Tirovane avance", extraction([TIROVANE], [said]))
     assert kinds(decided) == ([("update_field", "Tirovane")] if proposed else [])
     assert len(decided.facts_known) == (0 if proposed else 1) and decided.facts_create == []
 
 
 @pytest.mark.parametrize("text, proposed", [("It is a primary process.", False), ("Now a secondary.", True)])
 def test_a_process_is_compared_with_the_account(text, proposed):
-    decided = decide("Tirovane", extraction([TIROVANE], [fact("Tirovane", text, "Tirovane", type="process")]))
+    decided = decide(
+        "Tirovane avance", extraction([TIROVANE], [fact("Tirovane", text, "Tirovane avance", type="process")])
+    )
     assert bool(decided.proposals) is proposed and decided.facts_create == []
 
 
 def test_a_figure_without_value_has_no_key_and_is_left_out():
-    said = fact("Tirovane", "Debt is high.", "Tirovane", type="figure", indicator="debt")
-    decided = decide("Tirovane", extraction([TIROVANE], [said]))
+    said = fact("Tirovane", "Debt is high.", "Tirovane avance", type="figure", indicator="debt")
+    decided = decide("Tirovane avance", extraction([TIROVANE], [said]))
     assert decided.facts_create == [] and "no key" in why(decided, "fact")[0]
 
 
@@ -196,15 +201,15 @@ def test_a_stage_change_is_always_a_proposal():
 
 
 def test_a_stage_already_reached_changes_nothing():
-    decided = decide("Tirovane", extraction([TIROVANE], stages=[stage("Tirovane", "lead", "Tirovane")]))
+    decided = decide("Tirovane avance", extraction([TIROVANE], stages=[stage("Tirovane", "lead", "Tirovane avance")]))
     assert decided.proposals == [] and why(decided, "stage") == ["already its stage"]
 
 
 def test_an_old_note_never_moves_a_deal_backwards():
-    content = extraction([entity("Hestrival")], stages=[stage("Hestrival", "review", "Hestrival")])
+    content = extraction([entity("Hestrival")], stages=[stage("Hestrival", "review", "Hestrival avance")])
     old, recent = date(2026, 3, 16), DAY  # the last stage change is 2026-08-24
-    assert decide("Hestrival", content, day=old).proposals == []
-    assert kinds(decide("Hestrival", content, day=recent)) == [("change_stage", "Hestrival Optique")]
+    assert decide("Hestrival avance", content, day=old).proposals == []
+    assert kinds(decide("Hestrival avance", content, day=recent)) == [("change_stage", "Hestrival Optique")]
 
 
 def test_a_commitment_becomes_a_task_dated_by_the_engine():

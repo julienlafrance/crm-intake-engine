@@ -9,7 +9,7 @@ from crm_intake.intake import Extraction, process_source
 
 from .helpers import account, commitment, contact, entity, extraction, fact, loaded_crm, note, person, stage
 
-NOTE = "Tirovane, Ilan Verdorgne, Rivandel Voiles"
+NOTE = "Tirovane avance, Ilan Verdorgne, Rivandel Voiles"
 
 
 def proposed(kind, *entities, crm=None, **parts):
@@ -30,13 +30,13 @@ NEWCOMER = person("Ilan Verdorgne", company="Tirovane", role="Director", phone="
     "status, outcome", [("pending", "ignored"), ("rejected", "ignored"), ("applied", "already_applied")]
 )
 def test_only_an_approved_proposal_is_applied(status, outcome):
-    crm, proposal = proposed("change_stage", TIROVANE, stages=[stage("Tirovane", "qualified", "Tirovane")])
+    crm, proposal = proposed("change_stage", TIROVANE, stages=[stage("Tirovane", "qualified", "Tirovane avance")])
     crm.update("proposal", proposal, {"status": status})
     assert apply(crm, proposal).outcome == outcome and account(crm, "Tirovane")["stage"] == "lead"
 
 
 def test_a_stage_change_sets_the_stage_and_its_date_once():
-    crm, proposal = proposed("change_stage", TIROVANE, stages=[stage("Tirovane", "qualified", "Tirovane")])
+    crm, proposal = proposed("change_stage", TIROVANE, stages=[stage("Tirovane", "qualified", "Tirovane avance")])
     assert approved(crm) == [proposal]
     assert apply(crm, proposal).outcome == "applied" and approved(crm) == []
     changed = account(crm, "Tirovane")
@@ -46,13 +46,13 @@ def test_a_stage_change_sets_the_stage_and_its_date_once():
 
 
 def test_a_lost_deal_keeps_the_day_it_was_lost():
-    crm, proposal = proposed("change_stage", TIROVANE, stages=[stage("Tirovane", "lost", "Tirovane")])
+    crm, proposal = proposed("change_stage", TIROVANE, stages=[stage("Tirovane", "lost", "Tirovane avance")])
     apply(crm, proposal)
     assert account(crm, "Tirovane")["lost_date"] == "2026-11-18"
 
 
 def test_a_stage_changed_meanwhile_is_not_overwritten():
-    crm, proposal = proposed("change_stage", TIROVANE, stages=[stage("Tirovane", "qualified", "Tirovane")])
+    crm, proposal = proposed("change_stage", TIROVANE, stages=[stage("Tirovane", "qualified", "Tirovane avance")])
     crm.update("account", account(crm, "Tirovane")["id"], {"stage": "lost"})
     outcome = apply(crm, proposal)
     assert outcome.outcome == "error" and "is now lost, not lead" in outcome.message
@@ -60,7 +60,7 @@ def test_a_stage_changed_meanwhile_is_not_overwritten():
 
 
 def test_a_field_corrected_meanwhile_is_not_overwritten():
-    said = fact("Tirovane", "EBITDA.", "Tirovane", type="figure", indicator="ebitda", value=15e6)
+    said = fact("Tirovane", "EBITDA.", "Tirovane avance", type="figure", indicator="ebitda", value=15e6)
     crm, proposal = proposed("update_field", TIROVANE, facts=[said])
     crm.update("account", account(crm, "Tirovane")["id"], {"ebitda": 13e6})
     outcome = apply(crm, proposal)
@@ -69,27 +69,27 @@ def test_a_field_corrected_meanwhile_is_not_overwritten():
 
 
 def test_a_change_already_made_by_hand_is_reported_not_repeated():
-    crm, proposal = proposed("change_stage", TIROVANE, stages=[stage("Tirovane", "qualified", "Tirovane")])
+    crm, proposal = proposed("change_stage", TIROVANE, stages=[stage("Tirovane", "qualified", "Tirovane avance")])
     crm.update("account", account(crm, "Tirovane")["id"], {"stage": "qualified"})
     assert "already qualified" in apply(crm, proposal).message
 
 
 def test_a_field_is_updated():
-    said = fact("Tirovane", "EBITDA.", "Tirovane", type="figure", indicator="ebitda", value=15e6)
+    said = fact("Tirovane", "EBITDA.", "Tirovane avance", type="figure", indicator="ebitda", value=15e6)
     crm, proposal = proposed("update_field", TIROVANE, facts=[said])
     apply(crm, proposal)
     assert account(crm, "Tirovane")["ebitda"] == 15e6
 
 
 def test_a_task_is_created_once_with_its_source():
-    said = commitment("Tirovane", "dans trois mois", "Tirovane")
+    said = commitment("Tirovane", "dans trois mois", "Tirovane avance")
     crm, proposal = proposed("create_task", TIROVANE, commitments=[said])
     before = len(crm.find("task"))
     apply(crm, proposal)
     crm.update("proposal", proposal, {"status": "approved"})  # approved again by mistake
     assert "already open" in apply(crm, proposal).message and len(crm.find("task")) == before + 1
     (task,) = crm.find("task", due_date="2027-02-18")
-    assert '2026-11-18 Note: Tirovane, "Tirovane"' in task["description"] and task["note_id"]
+    assert '2026-11-18 Note: Tirovane, "Tirovane avance"' in task["description"] and task["note_id"]
 
 
 def test_a_contact_is_created_with_the_owner_of_the_account():

@@ -23,11 +23,24 @@ def test_an_element_that_quotes_nothing_real_is_rejected():
 
 
 @pytest.mark.parametrize(
-    "quote, kept", [("CARNET  plein", 1), ("l\u2019ete", 1), ("carnet vide", 0), ("ca", 0), ("", 0)]
+    "quote, kept",
+    [
+        ("CARNET  plein", 1),
+        ("jusqu\u2019à l'ete", 1),
+        ("carnet vide", 0),
+        ("arnet plein", 0),  # whole words only
+        ("carnet", 0),  # one word supports no statement
+        ("", 0),
+    ],
 )
 def test_a_quote_may_differ_by_its_form_never_by_its_words(quote, kept):
     checked, _ = check_quotes(extraction(facts=[fact("x", "t", quote)]), "Carnet plein jusqu'à l'été")
     assert len(checked["facts"]) == kept
+
+
+def test_one_word_is_enough_to_quote_a_name():
+    kept, _ = check_quotes(extraction([entity("QVN"), entity("QV")]), "QVN est sorti")
+    assert [e["name"] for e in kept["entities"]] == ["QVN"]
 
 
 def test_a_planted_instruction_must_be_in_the_mail():

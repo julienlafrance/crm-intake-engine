@@ -13,10 +13,11 @@ from typing import Any
 
 import jsonschema
 
-from .text import plain
+from .text import plain, words
 
 ELEMENTS = {"entities": "entity", "facts": "fact", "stage_suggestions": "stage", "commitments": "commitment"}
 MIN_QUOTE = 3  # characters
+MIN_STATEMENT = 2  # words: a single word can name a company, it supports no statement about it
 
 
 @lru_cache(maxsize=1)
@@ -56,15 +57,17 @@ def contract_errors(extraction: Any, accounts: set[str], contacts: set[str]) -> 
 def check_quotes(extraction: dict, text: str) -> tuple[dict, list[dict]]:
     """Split an extraction into what quotes the source and what does not.
 
-    Case, accents, apostrophes and white space are ignored; the words are not.
+    Case, accents, punctuation and white space are ignored; the words are not. Nothing here checks that the
+    quote supports the statement: only a person can.
     """
-    source = plain(text)
+    source = f" {words(text)} "
     kept, rejected = dict(extraction), []
     for kind, label in ELEMENTS.items():
         kept[kind] = []
         for element in extraction.get(kind, []):
-            quote = plain(element.get("quote"))
-            if len(quote) >= MIN_QUOTE and quote in source:
+            quote = words(element.get("quote"))
+            long_enough = len(quote) >= MIN_QUOTE and (kind == "entities" or len(quote.split()) >= MIN_STATEMENT)
+            if long_enough and f" {quote} " in source:
                 kept[kind].append(element)
             else:
                 rejected.append({"kind": label, "what": describe(element), "quote": element.get("quote")})
