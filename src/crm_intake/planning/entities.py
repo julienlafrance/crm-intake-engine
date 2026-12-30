@@ -290,7 +290,7 @@ def _ask_suggested_company(ctx: Context, entity: dict) -> bool:
     if account is None:
         return False
     if "prospect" not in (account.get("kind"), entity["type"]):
-        why = f"recognised by the agent as {account['name']}, a partner: notes are not linked to partners"
+        why = f"recognised by the agent as {account['name']}, a partner: no question is asked about a partner's name"
         ctx.plan.ignore("entity", entity["name"], why, entity["quote"])
         return True
     key = ctx.key("link_note", account_key(account["name"]))

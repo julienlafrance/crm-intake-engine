@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # (rule removed, file, code, code without the rule)
 DEFECTS = [
-    ("a quote must be in the source", "extraction.py", "and quote in source:", "and True:"),
+    ("a quote must be in the source", "extraction.py", 'if long_enough and f" {quote} " in source:', "if long_enough:"),
     (
         "a look-alike is a question",
         "resolution.py",
@@ -31,7 +31,12 @@ DEFECTS = [
         'record["content_hash"] == source.content_hash or in_progress',
         "in_progress",
     ),
-    ("a failure releases the lock", "intake.py", '{"content_hash": lock.previous_hash}', "{}"),
+    (
+        "a failure releases the lock",
+        "intake.py",
+        '{"content_hash": lock.previous_hash, "note_id": lock.note_id}',
+        '{"note_id": lock.note_id}',
+    ),
     ("a unique field refuses a duplicate", "crm/memory.py", 'raise DuplicateError(f"{table}', 'print(f"{table}'),
     (
         "an outsider never suggests a stage",
@@ -60,7 +65,19 @@ DEFECTS = [
         "    if False:\n        contact_id, last",
     ),
     ("a claim needs a read", "agents/extract.py", "if not on_record:", "if False:"),
-    ("the tools form a closed list", "agents/tools.py", "if tool not in TOOL_NAMES:", "if False:"),
+    (
+        "the tools form a closed list",
+        "agents/tools.py",
+        "TOOL_NAMES = tuple(DESCRIPTIONS)",
+        'TOOL_NAMES = (*DESCRIPTIONS, "delete_record")',
+    ),
+    ("a first name alone proves nothing", "planning/names.py", "if len(found) == 1 and not full_name:", "if False:"),
+    ("another company is a doubt", "planning/names.py", "if employer.status == CERTAIN:", "if False:"),
+    ("a stage moved meanwhile stops the change", "apply.py", 'if account["stage"] != values["from"]:', "if False:"),
+    ("a field corrected meanwhile stops the change", "apply.py", 'if account[field] != values["old"]:', "if False:"),
+    ("a note is found again after a failure", "intake.py", "        lock.note_id = note_id\n", "        return\n"),
+    ("a fact keeps its quote", "planning/facts.py", 'return {"quote": fact["quote"],', 'return {"quote": None,'),
+    ("evidence is particular to a record", "agents/extract.py", "_words(r.evidence)", "_words(r.text)"),
     ("a hostile quote is escaped", "crm/salesforce.py", "html.escape(v, quote=False) if v else v", "v"),
     ("a threshold is strict", "coverage.py", "if days <= threshold:", "if days < threshold:"),
 ]

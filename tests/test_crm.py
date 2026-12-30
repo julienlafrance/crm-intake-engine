@@ -1,5 +1,6 @@
 """One interface, two implementations: the same tests on both. Salesforce answers from a fake org."""
 
+import json
 import re
 import threading
 
@@ -8,6 +9,7 @@ import pytest
 import dataset
 from crm_intake.apply import apply
 from crm_intake.crm import CrmError, DuplicateError, MemoryCrm
+from crm_intake.crm.base import TABLES
 from crm_intake.crm.salesforce import SalesforceCrm
 from crm_intake.intake import process_source
 
@@ -97,18 +99,26 @@ def test_the_engine_gives_the_same_crm_through_both():
             for proposal in crm.find("proposal", status="pending"):
                 crm.update("proposal", proposal["id"], {"status": "approved"})
                 assert apply(crm, proposal["id"]).outcome == "applied"
-        states.append(
-            {t: [visible(r) for r in crm.find(t)] for t in ("account", "contact", "fact", "task", "proposal")}
-        )
+        states.append(contents(crm))
     assert states[0] == states[1]
+    assert len(states[0]["note_link"]) > 10 and all("note#" in link["note_id"] for link in states[0]["note_link"])
 
 
-def visible(record: dict) -> dict:
-    """The record without its ids and links, which differ between two CRMs."""
-    shown = {k: v or None for k, v in record.items() if not k.endswith("id") and k not in ("plan", "source_url")}
-    if record.get("key"):
-        shown["key"] = re.sub(r"contact:[\w-]+", "contact:id", record["key"])
-    return shown
+def contents(crm) -> dict[str, list[dict]]:
+    """Every record of every table, each id replaced by its table and rank, wherever it appears."""
+    tables = {table: crm.find(table) for table in TABLES}
+    ranks = {row["id"]: f"{table}#{n}" for table, rows in tables.items() for n, row in enumerate(rows, start=1)}
+    any_id = re.compile("|".join(rf"{re.escape(i)}(?!\d)" for i in sorted(ranks, key=len, reverse=True)))
+
+    def comparable(row):
+        row = {k: v for k, v in row.items() if k != "modified_at" and v not in (None, [], "")}
+        if row.get("plan"):
+            row["plan"] = json.dumps(json.loads(row["plan"]), sort_keys=True)
+        return json.loads(any_id.sub(lambda found: ranks[found[0]], json.dumps(row)))
+
+    for note in tables["note"]:
+        note.pop("body")  # written, never read back
+    return {table: [comparable(row) for row in rows] for table, rows in tables.items()}
 
 
 # --- Memory only ------------------------------------------------------------------------------------------

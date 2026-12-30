@@ -12,7 +12,7 @@ from ..registry import Lookup
 from ..sources import Source
 from ..text import plain
 from .commitments import plan_commitments
-from .companies import find_new_companies
+from .companies import propose_new_companies
 from .context import Context
 from .entities import plan_entities, record_meetings
 from .facts import plan_facts
@@ -45,7 +45,7 @@ def plan(
         plan=decided,
         names=names,
         questions=Questions(source, names, crm),
-        new_companies=find_new_companies(source, extraction, crm, names, decided, registry or {}, suggestions or {}),
+        new_companies=propose_new_companies(source, extraction, crm, names, decided, registry or {}, suggestions or {}),
         registry=registry or {},
         suggestions=suggestions or {},
     )

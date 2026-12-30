@@ -120,7 +120,7 @@ class NewCompanies:
             proposal.text += f"; with {', '.join(carried)}" if carried else ""
 
 
-def find_new_companies(
+def propose_new_companies(
     source: Source,
     extraction: dict,
     crm: Snapshot,
@@ -129,7 +129,10 @@ def find_new_companies(
     registry: dict[str, Lookup],
     suggested: Collection[str],
 ) -> NewCompanies:
-    """Creations to propose: exactly one company in the registry, or the company of a mail's sender."""
+    """Prepare the creations: a company found once in the registry, or the company of a mail's sender.
+
+    Records on the way what the registry answered (`plan`) and the names it proves (`names`).
+    """
     new = NewCompanies(source, plan)
     for entity in unknown_companies(extraction, crm, suggested):
         name, found = entity["name"], registry.get(entity["name"])
@@ -146,7 +149,14 @@ def find_new_companies(
     return new
 
 
-def _propose_sender_company(source, extraction, crm, names, registry, new: NewCompanies) -> None:
+def _propose_sender_company(
+    source: Source,
+    extraction: dict,
+    crm: Snapshot,
+    names: Names,
+    registry: dict[str, Lookup],
+    new: NewCompanies,
+) -> None:
     sender = source.sender
     if not sender:
         return

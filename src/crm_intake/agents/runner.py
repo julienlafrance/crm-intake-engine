@@ -1,4 +1,5 @@
-"""One run of an agent on the Anthropic SDK's tool runner: read, answer at the contract, one motivated retry.
+"""One run of an agent on the Anthropic SDK's tool runner: read, answer in the contract's format, one
+retry that states why the first answer was refused.
 
 The request marks four cache breakpoints, the most the API allows: the tools, the instructions, the CRM lists,
 and one that moves forward with the conversation. The source itself carries no fixed breakpoint.

@@ -2,6 +2,7 @@
 
 import pytest
 
+from crm_intake.config import STAFF_DOMAINS
 from crm_intake.resolution import (
     CANDIDATE,
     CERTAIN,
@@ -134,8 +135,8 @@ def test_mail_host(raw, expected):
     assert mail_host(raw) == expected
 
 
-def test_a_public_mail_host_identifies_no_company():
-    assert {mail_host(f"someone@{host}") for host in PUBLIC_MAIL_HOSTS} == {None}
+def test_a_public_or_staff_mail_host_identifies_no_company():
+    assert {mail_host(f"someone@{host}") for host in PUBLIC_MAIL_HOSTS | STAFF_DOMAINS} == {None}
 
 
 @pytest.mark.parametrize(

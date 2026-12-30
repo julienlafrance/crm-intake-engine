@@ -17,6 +17,8 @@ from urllib.parse import urlsplit
 
 from rapidfuzz import fuzz
 
+from .config import STAFF_DOMAINS
+
 CERTAIN, CANDIDATE, NEW = "certain", "candidate", "new"
 
 # Legal forms and filler words that do not distinguish two companies (accents already stripped).
@@ -33,7 +35,6 @@ PUBLIC_MAIL_HOSTS = frozenset(
         "free.fr",
         "laposte.net",
         "icloud.com",
-        "alderquay.example",
     }
 )
 
@@ -80,7 +81,7 @@ def account_key(name: str | None) -> str:
     return key
 
 
-def mail_host(address_or_url: str | None, excluded: Collection[str] = PUBLIC_MAIL_HOSTS) -> str | None:
+def mail_host(address_or_url: str | None, excluded: Collection[str] = PUBLIC_MAIL_HOSTS | STAFF_DOMAINS) -> str | None:
     """Full host of a mail address or URL, without "www."; None when absent, invalid or in `excluded`."""
     text = (address_or_url or "").strip()
     bracketed = re.search(r"<([^<>]+)>", text)  # "Name <address>"
